@@ -14,12 +14,12 @@ from ...rigify.settings import BoneCollection
 from ..modules.demo_module.demo_module import Module as DemoModule
 
 # ------------------------------
-# Persistent per-armature settings
+# Toggles
 # ------------------------------
 
 
 class AETHER_PG_demo_toggles(bpy.types.PropertyGroup):
-    """Store the demo template's persistent generation settings."""
+    """Stores Toggles for (FILE_NAME) Template"""
 
     mode: bpy.props.EnumProperty(
         name="Mode",
@@ -38,12 +38,12 @@ class AETHER_PG_demo_toggles(bpy.types.PropertyGroup):
 
 
 # ------------------------------
-# Collection layout
+# UI Layout
 # ------------------------------
 
 
 def get_ui_layout(toggles: bpy.types.PropertyGroup | None) -> list[BoneCollection]:
-    """Build collection display settings from the selected demo mode."""
+    """Builds UI Layout for (FILE_NAME) Template"""
     if toggles is None:
         raise ValueError("The demo UI layout requires template toggles")
     if toggles.mode not in {"BASIC", "ADVANCED"}:

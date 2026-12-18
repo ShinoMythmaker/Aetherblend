@@ -1,4 +1,4 @@
-"""Character import operators."""
+"""Character import operator."""
 
 import bpy
 from bpy.props import BoolProperty, StringProperty
