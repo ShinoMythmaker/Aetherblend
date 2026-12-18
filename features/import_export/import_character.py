@@ -258,7 +258,7 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
             bpy.ops.armature.assign_to_collection(new_collection_name="Original")
             bpy.ops.object.mode_set(mode="OBJECT")
 
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
 
             if self.s_create_backup_armature:
                 try:

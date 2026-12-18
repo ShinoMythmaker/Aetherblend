@@ -1,5 +1,3 @@
-"""Collection helpers."""
-
 from collections.abc import Iterable
 
 import bpy

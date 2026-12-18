@@ -79,7 +79,7 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
         ########
         # Apply Transforms and Bake Shapekeys
         ########
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
         utils.armature.reset_pose_bones(armature)
         applied = False
         try:
@@ -102,7 +102,7 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
             ########
             # Restore State and Clean Up
             ########
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="OBJECT")
             if not applied:
                 bpy.ops.object.mode_set(mode="EDIT")
@@ -176,7 +176,7 @@ class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
         ########
         # Create Backup
         ########
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
         backup = utils.armature.duplicate(armature)
         backup.name = f"BACKUP_{armature.name}"
         backup.parent = armature
@@ -186,8 +186,8 @@ class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
         collection = utils.collection.get_collection(armature)
         if collection:
             utils.collection.link_to_collection([backup], collection)
-        utils.object.set_visibility(backup, False)
-        utils.object.select_only(armature)
+        utils.object.visibility_set(backup, False)
+        utils.object.select_single(armature)
         self.report({"INFO"}, f"Created backup armature '{backup.name}'.")
         return {"FINISHED"}
 
@@ -226,9 +226,9 @@ class AETHER_OT_RevertToBackup(bpy.types.Operator):
         ########
         # Copy Original Bone Positions from Backup
         ########
-        utils.object.set_visibility(backup, True)
+        utils.object.visibility_set(backup, True)
         try:
-            utils.object.select_only(backup)
+            utils.object.select_single(backup)
             bpy.ops.object.mode_set(mode="EDIT")
             for bone_name in original_bone_names:
                 bone = backup.data.edit_bones.get(bone_name)
@@ -238,7 +238,7 @@ class AETHER_OT_RevertToBackup(bpy.types.Operator):
             ########
             # Restore Bone Positions on Armature
             ########
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="EDIT")
             for bone_name, (head, tail, roll) in backup_bones.items():
                 bone = armature.data.edit_bones.get(bone_name)
@@ -247,15 +247,22 @@ class AETHER_OT_RevertToBackup(bpy.types.Operator):
                     bone.tail = tail
                     bone.roll = roll
         finally:
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="OBJECT")
-            utils.object.set_visibility(backup, False)
+            utils.object.visibility_set(backup, False)
 
         ########
         # Remove C+ Shapekeys
         ########
         for mesh in utils.armature.find_meshes(armature):
-            utils.object.remove_shapekey(mesh, "CPlus", True, "ImportedPose")
+            shape_keys = mesh.data.shape_keys
+            imported_pose = shape_keys.key_blocks.get("ImportedPose") if shape_keys else None
+            utils.object.shapekey_remove(
+                mesh,
+                "CPlus",
+                unmute_all=imported_pose is None,
+                unmute_shapekey="ImportedPose" if imported_pose else None,
+            )
 
         settings.applied = False
         self.report({"INFO"}, "Reverted C+ changes to the backup armature state.")

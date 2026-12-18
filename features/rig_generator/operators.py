@@ -35,8 +35,8 @@ class _ArmatureSelectionHelpers:
         if getattr(parent_rig, "meta_rig", None) != armature:
             return armature
 
-        utils.object.set_visibility(parent, visible=True)
-        utils.object.select_only(parent)
+        utils.object.visibility_set(parent, visible=True)
+        utils.object.select_single(parent)
         return parent
 
     def _get_active_armature(self, context: bpy.types.Context) -> bpy.types.Object | None:
@@ -87,7 +87,7 @@ class AETHER_OT_rig_generator_generate_full(_ArmatureSelectionHelpers, bpy.types
             if get_preferences().auto_navigate_tabs == "ON":
                 set_active_tab(context, "RIG_LAYERS")
 
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="POSE")
 
             print(f"[AetherBlend] Full rig generation: {time.time() - time_start:.3f}s")

@@ -1,36 +1,37 @@
-"""Object helpers."""
-
 import os
 from collections import defaultdict
 from collections.abc import Iterable
 from typing import Any
+from typing_extensions import Literal
 
 import bpy
 
 from . import addon_dependencies
 
 
-def ensure_mode(mode: str = "OBJECT") -> None:
-    """Switches Blender mode only when required."""
+MODES = Literal["OBJECT", "EDIT", "POSE"]
+
+def mode_switch(mode: MODES = "OBJECT") -> None:
+    """Switches Blender Mode."""
     if bpy.context.mode != mode:
         bpy.ops.object.mode_set(mode=mode)
 
 
-def select_only(obj: bpy.types.Object, mode: str = "OBJECT") -> None:
+def select_single(obj: bpy.types.Object, mode: MODES = "OBJECT") -> None:
     """Select exactly one object and set it as active."""
-    ensure_mode(mode)
+    mode_switch(mode)
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
 
 
-def set_visibility(obj: bpy.types.Object, visible: bool) -> None:
+def visibility_set(obj: bpy.types.Object, visible: bool) -> None:
     """Set viewport visibility for an object."""
     obj.hide_set(not visible)
     obj.hide_viewport = not visible
 
 
-def uses_armature(obj: bpy.types.Object, armature: bpy.types.Object) -> bool:
+def using_armature(obj: bpy.types.Object, armature: bpy.types.Object) -> bool:
     """Return True if object has constraints/modifiers that reference the armature."""
     for constraint in obj.constraints:
         if hasattr(constraint, "target") and constraint.target == armature:
@@ -51,30 +52,32 @@ def uses_armature(obj: bpy.types.Object, armature: bpy.types.Object) -> bool:
     return False
 
 
-def remove_shapekey(
+def shapekey_remove(
     obj: bpy.types.Object,
     shapekey_name: str,
-    enable_backup: bool = False,
-    backup_shapekey_name: str | None = None,
+    unmute_all: bool = False,
+    unmute_shapekey: str | None = None,
 ) -> None:
-    """Remove a shape key and optionally unmute a backup key afterward."""
+    """Remove a shape key, optionally unmuting all keys or one named key."""
     if obj.type != "MESH" or not obj.data.shape_keys:
         return
 
-    if enable_backup:
-        backup = obj.data.shape_keys.key_blocks.get(backup_shapekey_name) if backup_shapekey_name else None
-        if backup:
-            backup.mute = False
+    if unmute_all:
+        for key_block in obj.data.shape_keys.key_blocks:
+            key_block.mute = False
+    elif unmute_shapekey is not None:
+        key_block = obj.data.shape_keys.key_blocks.get(unmute_shapekey)
+        if key_block:
+            key_block.mute = False
         else:
-            for key_block in obj.data.shape_keys.key_blocks:
-                key_block.mute = False
+            print(f"[AetherBlend] Shape key '{unmute_shapekey}' not found on '{obj.name}'.")
 
     shapekey = obj.data.shape_keys.key_blocks.get(shapekey_name)
     if shapekey:
         obj.shape_key_remove(shapekey)
 
 
-def has_material_property(obj: bpy.types.Object, property_name: str, property_value: Any = None) -> bool:
+def material_prop_exist(obj: bpy.types.Object, property_name: str, property_value: Any = None) -> bool:
     """Return True if object has a material with the given custom property value."""
     if not obj.data or not hasattr(obj.data, "materials"):
         return False
@@ -99,7 +102,7 @@ def find_by_armature_and_material_property(
     objects = []
     for obj in bpy.data.objects:
         try:
-            if uses_armature(obj, armature) and has_material_property(obj, property_name, property_value):
+            if using_armature(obj, armature) and material_prop_exist(obj, property_name, property_value):
                 objects.append(obj)
         except ReferenceError:
             print(f"[AetherBlend] Skipping deleted object: {obj}")

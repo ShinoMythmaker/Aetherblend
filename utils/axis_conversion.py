@@ -1,5 +1,3 @@
-"""Axis conversion utilities shared across all AetherBlend import/export systems."""
-
 import bpy
 from bpy_extras.io_utils import axis_conversion as _bpy_axis_conversion
 from mathutils import Matrix
@@ -13,12 +11,7 @@ DEFAULT_SECONDARY_BONE_AXIS = "Y"
 
 
 def get_import_correction_matrix(primary_axis: str, secondary_axis: str) -> Matrix:
-    """Return the 4×4 bone-correction matrix for import.
-
-    Converts from game-engine Y-up bone space (Y forward, X secondary) to the
-    target Blender orientation defined by *primary_axis* and *secondary_axis*.
-    Returns the identity matrix when no conversion is needed (Y/X).
-    """
+    """Return the 4×4 bone-correction matrix for import."""
     if (primary_axis, secondary_axis) == ("Y", "X"):
         return Matrix.Identity(4)
     return _bpy_axis_conversion(
@@ -30,12 +23,7 @@ def get_import_correction_matrix(primary_axis: str, secondary_axis: str) -> Matr
 
 
 def get_export_correction_matrix(primary_axis: str, secondary_axis: str) -> Matrix:
-    """Return the 4×4 bone-correction matrix for export.
-
-    Converts from the Blender orientation (primary_axis/secondary_axis) back to
-    game-engine Y-up bone space (Y forward, X secondary).
-    Returns the identity matrix when no conversion is needed (Y/X).
-    """
+    """Return the 4×4 bone-correction matrix for export."""
     if (primary_axis, secondary_axis) == ("Y", "X"):
         return Matrix.Identity(4)
     return _bpy_axis_conversion(
@@ -56,15 +44,7 @@ def apply_bone_axis_to_armature(
     primary_axis: str,
     secondary_axis: str,
 ) -> None:
-    """Apply import axis correction to every edit bone in *armature*.
-
-    Converts bones from Y-up game-engine space to the specified Blender
-    orientation.  This is the standard step performed after importing a
-    character model from FFXIV / similar game engines.
-
-    Switches to EDIT mode internally and restores the previous mode when done.
-    Is a no-op when (primary_axis, secondary_axis) == ('Y', 'X').
-    """
+    """Apply primary and secondary bone axis orientation to an armature."""
     if not armature or armature.type != "ARMATURE":
         return
     if (primary_axis, secondary_axis) == ("Y", "X"):
@@ -87,7 +67,7 @@ def revert_bone_axis_on_armature(
     primary_axis: str,
     secondary_axis: str,
 ) -> None:
-    """Revert import axis correction from every edit bone in an armature."""
+    """Revert primary and secondary bone axis orientation on an armature."""
     if not armature or armature.type != "ARMATURE":
         return
     if (primary_axis, secondary_axis) == ("Y", "X"):

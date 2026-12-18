@@ -1,5 +1,3 @@
-"""Armature helpers."""
-
 from collections.abc import Iterable, Iterator
 from types import SimpleNamespace
 from typing import Any
