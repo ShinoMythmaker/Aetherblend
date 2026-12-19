@@ -4,9 +4,10 @@
   <a href="https://shinomythmaker.github.io/Aetherblend/"><img width="180" height="52" align="middle" alt="Visit our website" src="docs/assets/img/btn-website.svg" /></a>
 </p>
 <p align="center">
-    <img src="https://img.shields.io/github/v/release/ShinoMythmaker/Aetherblend?label=Version&color=blue">
-    <img src="https://img.shields.io/badge/Blender-5.2.0%2B-orange">
-    <a href="https://www.paypal.com/donate/?hosted_button_id=VVSSL3GDRSBNC"><img alt="Sponsor Badge" src="https://img.shields.io/badge/MythmakerStudio-Sponsor-pink?style=flat"></a>
+    <img src="https://img.shields.io/github/v/release/ShinoMythmaker/Aetherblend?label=Version&color=blue&style=flat-square">
+    <img src="https://img.shields.io/badge/Blender-5.2.0%2B-orange?style=flat-square">
+    <a href="https://ko-fi.com/mythmakerstudio"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=flat-square&logo=kofi&logoColor=white"></a>
+    <a href="https://www.patreon.com/ShinoMythmaker"><img alt="Patreon" src="https://img.shields.io/badge/Patreon-FF424D?style=flat-square&logo=patreon&logoColor=white"></a>
 </p>
 &nbsp;
 
@@ -97,13 +98,6 @@ These are the features planned for 1.0, nothing is set in stone and we are still
 - [sleepybunny](https://github.com/sleepybnuuy), whose [bustomize](https://github.com/sleepybnuuy/bustomize) provided the foundation for AetherBlend's C+ application.
 
 - The AetherBlend, [Mektools](https://github.com/MekuMaki/Mektools) and [Mythtools](https://github.com/ShinoMythmaker/Myth-Tools) communities, and our Patreon supporters, for their continued support.
-
----
-
-<p align="center">
-  <a href="https://ko-fi.com/mythmakerstudio"><img width="49%" alt="Ko-fi" src="docs/assets/img/btn-kofi.svg" /></a>
-  <a href="https://www.patreon.com/ShinoMythmaker"><img width="49%" alt="Patreon" src="docs/assets/img/btn-patreon.svg" /></a>
-</p>
 
 ---
 
