@@ -98,7 +98,8 @@
 .home .ico-idea { -webkit-mask-image: url('/img/idea.svg'); mask-image: url('/img/idea.svg'); }
 
 .home .star-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 24px 0; border-top: 1px solid var(--vp-c-divider); }
-.home .star-callout > div { flex: 1 1 280px; }
+.home .star-callout > div:first-child { flex: 1 1 280px; }
+.home .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
 .home .star-callout h3 { font-size: 1.1rem; }
 .home .star-callout p { margin: 0; color: var(--vp-c-text-2); font-size: 0.92rem; }
 
