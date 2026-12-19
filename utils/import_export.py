@@ -1,8 +1,67 @@
 import os
+import tempfile
+import zipfile
 
 import bpy
 
+def extract_archive(filepath: str) -> tuple[list[str], str]:
+    """extract a compressed archive into a temporary directory and returns the filepaths of the extracted files and the temp directory"""
+    temp_dir = tempfile.mkdtemp()
+    ext = os.path.splitext(filepath)[1].lower()
+    if ext == ".zip":
+        with zipfile.ZipFile(filepath, "r") as zip_ref:
+            zip_ref.extractall(temp_dir)
+    elif ext == ".meddle":
+        with zipfile.ZipFile(filepath, "r") as zip_ref:
+            zip_ref.extractall(temp_dir)
+    else:
+        raise ValueError(f"[AetherBlend] Unsupported archive extension: {ext}")
 
+    extracted_files = [os.path.join(temp_dir, f) for f in os.listdir(temp_dir)]
+    return extracted_files, temp_dir
+
+def search_for_model_files(directory: str) -> list[str]:
+    """Search for 3D model files in a directory and return their filepaths."""
+    model_extensions = [".gltf", ".glb", ".fbx"]
+    found_files = []
+    for root, _, files in os.walk(directory):
+        for file in files:
+            if os.path.splitext(file)[1].lower() in model_extensions:
+                found_files.append(os.path.join(root, file))
+    return found_files
+
+def delete_temp_dir(temp_dir: str) -> None:
+    """Delete a temporary directory and its contents."""
+    if os.path.exists(temp_dir):
+        for root, dirs, files in os.walk(temp_dir, topdown=False):
+            for file in files:
+                os.remove(os.path.join(root, file))
+            for dir in dirs:
+                os.rmdir(os.path.join(root, dir))
+        os.rmdir(temp_dir)
+
+def pack_from_directory(target_dir):
+  datatypes = (bpy.data.images, 
+            #    bpy.data.sounds, 
+            #    bpy.data.fonts
+               )
+  target_abs = os.path.abspath(target_dir)
+
+  def is_in_temp(filepath):
+    if not filepath:
+      return False
+    abs_path = os.path.abspath(bpy.path.abspath(filepath))
+    try:
+      return os.path.commonpath([target_abs, abs_path]) == target_abs
+    except ValueError:
+      return False
+
+  for collection in datatypes:
+    for item in collection:
+      if item.packed_file is None and is_in_temp(item.filepath):
+        if os.path.exists(bpy.path.abspath(item.filepath)):
+          item.pack()
+    
 def import_model(
     filepath: str, pack_images: bool = True, disable_bone_shape: bool = False, merge_vertices: bool = False
 ) -> list[bpy.types.Object]:

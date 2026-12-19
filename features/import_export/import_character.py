@@ -15,7 +15,7 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     filepath: StringProperty(subtype="FILE_PATH")  # type: ignore
-    filter_glob: StringProperty(default="*.gltf;*.glb;*.fbx", options={"HIDDEN"})  # type: ignore
+    filter_glob: StringProperty(default="*.gltf;*.glb;*.fbx;*.zip;*.meddle", options={"HIDDEN"})  # type: ignore
 
     s_pack_images: BoolProperty(name="Pack-Images", description="Pack all Images into .blend file", default=True)  # type: ignore
     s_merge_vertices: BoolProperty(
@@ -188,10 +188,29 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         bpy.context.window.cursor_set("WAIT")
 
         if not self.filepath or not (
-            self.filepath.lower().endswith(".gltf") or self.filepath.lower().endswith(".glb") or self.filepath.lower().endswith(".fbx")
+            self.filepath.lower().endswith(".gltf") or self.filepath.lower().endswith(".glb") or self.filepath.lower().endswith(".fbx") or self.filepath.lower().endswith(".zip") or self.filepath.lower().endswith(".meddle")
         ):
-            self.report({"ERROR"}, "[AetherBlend] Invalid file format. Please select a .gltf, .glb, or .fbx file.")
+            self.report({"ERROR"}, "[AetherBlend] Invalid file format. Please select a .gltf, .glb, .fbx, .zip, .meddle file.")
             return {"CANCELLED"}
+
+        # Check if the file is a zip or meddle archive
+        is_zip = self.filepath.lower().endswith(".zip") or self.filepath.lower().endswith(".meddle")
+        temp_dir = None
+
+        if is_zip:
+            try:
+                extracted_files, temp_dir = utils.import_export.extract_archive(self.filepath)
+                if not extracted_files:
+                    self.report({"ERROR"}, "[AetherBlend] No model files found in the archive.")
+                    return {"CANCELLED"}
+                model_paths = utils.import_export.search_for_model_files(extracted_files[0])
+                if not model_paths:
+                    self.report({"ERROR"}, "[AetherBlend] No model files found in the archive.")
+                    return {"CANCELLED"}
+                self.filepath = model_paths[0]
+            except Exception as e:
+                self.report({"ERROR"}, f"[AetherBlend] Failed to import archive: {e}")
+                return {"CANCELLED"}
 
         if context.screen:
             for area in context.screen.areas:
@@ -280,6 +299,10 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
                     self.report({"WARNING"}, f"[AetherBlend] AB Limbal shader setup failed: {e}")
 
         self.report({"INFO"}, "[AetherBlend] Model imported and processed successfully.")
+
+        if temp_dir:
+            utils.import_export.pack_from_directory(temp_dir)
+            utils.import_export.delete_temp_dir(temp_dir)
 
         if get_preferences().auto_navigate_tabs == "ON":
             set_active_tab(context, "GENERATE")
