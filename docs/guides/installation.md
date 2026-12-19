@@ -1,9 +1,9 @@
 ---
 title: Installation
-group: Guides
-order: 10
-summary: Requirements and how to install the add-on.
 ---
+
+# Installation
+
 ## Requirements
 
 - Blender {{blender_min}} or newer.
@@ -59,5 +59,3 @@ Using this feature will allow Blender to automatically keep AetherBlend up to da
 1. Download the newest .zip [here]({{latest_release_zip}})
 2. Open your preferences menu in Blender and navigate to the add-ons section
 3. From the dropdown in the top right of the window, select "Install from Disk" and navigate to your downloaded release of AetherBlend
-
-&nbsp;

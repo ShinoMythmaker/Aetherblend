@@ -1,0 +1,101 @@
+/* Styles for page content (install buttons, resource cards).
+   They only use VitePress variables, so they work with any theme in ./themes. */
+
+/* ------------------------------
+   Drag-and-drop buttons (landing and installation pages)
+   ------------------------------ */
+.drop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 2px dashed var(--vp-c-brand-1);
+  border-radius: 3px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: grab;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.drop-link::before {
+  content: "";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--vp-c-brand-1);
+  -webkit-mask: url('/img/move.svg') center / contain no-repeat;
+  mask: url('/img/move.svg') center / contain no-repeat;
+}
+
+.drop-link:hover { box-shadow: 0 0 0 4px var(--vp-c-brand-soft); transform: translateY(-1px); }
+.drop-link.large { padding: 14px 30px; font-size: 1.05rem; }
+.drop-link.subtle { border-width: 1px; background: transparent; }
+
+/* ------------------------------
+   Installation page
+   ------------------------------ */
+.drop-stack {
+  display: grid;
+  gap: 14px;
+  margin: 1.4em 0;
+}
+
+.drop-row {
+  display: grid;
+  grid-template-columns: minmax(0, 370px) minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 3px;
+  background: var(--vp-c-bg-soft);
+}
+
+.drop-row .drop-link { justify-content: flex-start; margin: 0; }
+.drop-row.required { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.drop-row .tag { grid-column: 1 / -1; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-c-text-2); }
+.drop-row.required .tag { color: var(--vp-c-brand-1); }
+.drop-row.recommended .tag { color: #8b7cf6; }
+.drop-row p { margin: 0; color: var(--vp-c-text-2); font-size: 0.92rem; }
+
+@media (max-width: 640px) {
+  .drop-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ------------------------------
+   Resources page
+   ------------------------------ */
+.link-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 456px;
+  margin: 20px auto;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  height: 76px;
+  padding: 12px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.link-card:hover { border-color: var(--vp-c-brand-1); }
+.link-card img { display: block; width: auto; max-width: 100%; height: 32px; object-fit: contain; }
+.link-card img.wordmark { height: 52px; }
+
+@media (max-width: 480px) {
+  .link-cards { grid-template-columns: minmax(0, 1fr); max-width: 220px; }
+}

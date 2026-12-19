@@ -1,7 +1,7 @@
 <br>
 <p align="center">
-  <img height="90" align="middle" alt="AetherBlend" src="docs/assets/img/logo.png" />&nbsp;&nbsp;
-  <a href="https://shinomythmaker.github.io/Aetherblend/"><img width="180" height="52" align="middle" alt="Visit our website" src="docs/assets/img/btn-website.svg" /></a>
+  <img height="90" align="middle" alt="AetherBlend" src="docs/public/img/logo.png" />&nbsp;&nbsp;
+  <a href="https://shinomythmaker.github.io/Aetherblend/"><img width="180" height="52" align="middle" alt="Visit our website" src="docs/public/img/btn-website.svg" /></a>
 </p>
 <p align="center">
     <img src="https://img.shields.io/github/v/release/ShinoMythmaker/Aetherblend?label=Version&color=blue&style=flat-square">
@@ -18,15 +18,15 @@ Currently in beta; tools and workflows are still being refined.
 </p>
 
 <p align="center">
-  <img width="100%" alt="AetherBlend showcase" src="docs/assets/img/showcase.jpg" />
+  <img width="100%" alt="AetherBlend showcase" src="docs/public/img/showcase.jpg" />
 </p>
 
 &nbsp;
 
 <p align="center">
-  <a href="https://shinomythmaker.github.io/Aetherblend/index.html"><img width="240" alt="Installation and Guides" src="docs/assets/img/btn-installation.svg" /></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ShinoMythmaker/Aetherblend/issues"><img width="240" alt="Report a Bug" src="docs/assets/img/btn-bug.svg" /></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://discord.gg/NEF7TdXGqH"><img width="240" alt="Discord" src="docs/assets/img/btn-discord.svg" /></a>
+  <a href="https://shinomythmaker.github.io/Aetherblend/index.html"><img width="240" alt="Installation and Guides" src="docs/public/img/btn-installation.svg" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ShinoMythmaker/Aetherblend/issues"><img width="240" alt="Report a Bug" src="docs/public/img/btn-bug.svg" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://discord.gg/NEF7TdXGqH"><img width="240" alt="Discord" src="docs/public/img/btn-discord.svg" /></a>
 </p>
 &nbsp;
 
@@ -49,13 +49,13 @@ The original game bones are linked to the control rig rather than replaced, pres
     <th align="center">Spline controls</th>
   </tr>
   <tr>
-    <td width="33%" align="center"><img src="docs/assets/img/ik_demo.gif" width="100%" alt="IK controls demonstration" /></td>
-    <td width="33%" align="center"><img src="docs/assets/img/heels_demo.gif" width="100%" alt="Heel controls demonstration" /></td>
-    <td width="33%" align="center"><img src="docs/assets/img/spline_demo.gif" width="100%" alt="Spline controls demonstration" /></td>
+    <td width="33%" align="center"><img src="docs/public/img/ik_demo.gif" width="100%" alt="IK controls demonstration" /></td>
+    <td width="33%" align="center"><img src="docs/public/img/heels_demo.gif" width="100%" alt="Heel controls demonstration" /></td>
+    <td width="33%" align="center"><img src="docs/public/img/spline_demo.gif" width="100%" alt="Spline controls demonstration" /></td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="docs/assets/img/gpose_demo.gif" width="100%" alt="GPose export with thumbnail support demonstration" />
+      <img src="docs/public/img/gpose_demo.gif" width="100%" alt="GPose export with thumbnail support demonstration" />
     </td>
     <td colspan="2" valign="middle">
       <h3>Blender-FFXIV backwards compatible</h3>
@@ -104,7 +104,7 @@ These are the features planned for 1.0, nothing is set in stone and we are still
 <table width="100%">
   <tr>
     <td width="35%" align="center" valign="middle">
-      <a href="https://github.com/ShinoMythmaker/Aetherblend"><img src="docs/assets/img/gib_star.gif" width="100%" alt="How to star AetherBlend on GitHub" /></a>
+      <a href="https://github.com/ShinoMythmaker/Aetherblend"><img src="docs/public/img/gib_star.gif" width="100%" alt="How to star AetherBlend on GitHub" /></a>
     </td>
     <td valign="middle">
       <p>If AetherBlend is useful to you, consider starring the repository on GitHub. It helps others discover the project and makes it easy to find again.</p>

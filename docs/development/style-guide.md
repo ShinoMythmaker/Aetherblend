@@ -1,8 +1,5 @@
 ---
 title: Style Guide
-group: Development
-order: 120
-summary: A few conventions to help keep the code clean.
 ---
 # Style Guide
 
@@ -50,4 +47,4 @@ in operators and `print("[AetherBlend] ...")` in utilities.
 **R-3.3** Catch specific exceptions and make failures visible rather than silently continuing.
 
 
-Follow the [Development Guide](Development-Guide) for checks and Blender testing.
+Follow the [Development Guide](./development-guide) for checks and Blender testing.
