@@ -1,5 +1,3 @@
-"""Operator that exports animations as FBX."""
-
 import os
 import tempfile
 
@@ -12,8 +10,6 @@ from ...utils.axis_conversion import DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDAR
 
 
 class AETHER_OT_import_export_export_anim(Operator, ExportHelper):
-    """Export an animation using the standard bone orientation."""
-
     bl_idname = "aether.import_export_export_anim"
     bl_label = "Export Animation"
     bl_options = {"REGISTER", "UNDO"}
@@ -54,7 +50,6 @@ class AETHER_OT_import_export_export_anim(Operator, ExportHelper):
         return super().invoke(context, event)
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw animation format and action controls."""
         layout = self.layout
         layout.prop(self, "export_format", expand=True)
         layout.separator()
@@ -170,10 +165,8 @@ class AETHER_OT_import_export_export_anim(Operator, ExportHelper):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_import_export_export_anim)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_import_export_export_anim)

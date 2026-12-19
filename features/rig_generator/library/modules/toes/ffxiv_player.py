@@ -1,5 +1,3 @@
-"""IVCS toes: five toes per foot with finger-style Rigify controls."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build IVCS toe controls only for complete source toe chains."""
-
     name = "FFXIV Player Toes"
     _enabled: bool = False
     _source_bones = [
@@ -37,7 +33,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the source toe bones and create the control chains."""
         if self.toggles is None:
             raise ValueError(f"{self.name} requires template toggles")
         mode = self.toggles.ivcs
@@ -127,7 +122,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure toe controls and source mappings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:

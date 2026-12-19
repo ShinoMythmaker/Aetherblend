@@ -1,5 +1,3 @@
-"""Character import operator."""
-
 import bpy
 from bpy.props import BoolProperty, StringProperty
 
@@ -11,8 +9,6 @@ from ...utils.axis_conversion import DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDAR
 
 
 class AETHER_OT_import_export_import_character(bpy.types.Operator):
-    """Import a character using the standard FFXIV-to-Blender bone orientation."""
-
     bl_idname = "aether.import_export_import_character"
     bl_label = "Import Character"
     bl_description = "Import a character model into Blender with various options"
@@ -189,7 +185,6 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         split.prop(self, "s_disable_axis_conversion")
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Import and prepare the model with the standard bone-axis conversion."""
         bpy.context.window.cursor_set("WAIT")
 
         if not self.filepath or not (
@@ -317,7 +312,6 @@ def apply_pose_to_rest_pose(armature: bpy.types.Object) -> None:
 
 
 def clear_animation_data(armature: bpy.types.Object) -> None:
-    """Clear animation data from armature."""
     anim_data = armature.animation_data
     if not anim_data:
         print(f"[AetherBlend] Armature {armature.name} has no animation data.")
@@ -330,10 +324,8 @@ def clear_animation_data(armature: bpy.types.Object) -> None:
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_import_export_import_character)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_import_export_import_character)

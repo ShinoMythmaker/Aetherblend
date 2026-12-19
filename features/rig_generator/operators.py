@@ -1,5 +1,3 @@
-"""Operators that generate, clean up and reset rigs."""
-
 import time
 
 import bpy
@@ -240,7 +238,6 @@ class AETHER_OT_rig_generator_reset(bpy.types.Operator):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_rig_generator_clean_up)
     bpy.utils.register_class(AETHER_OT_rig_generator_reset)
     bpy.utils.register_class(AETHER_OT_rig_generator_generate_full)
@@ -248,7 +245,6 @@ def register() -> None:
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_rig_generator_generate_meta)
     bpy.utils.unregister_class(AETHER_OT_rig_generator_clean_up)
     bpy.utils.unregister_class(AETHER_OT_rig_generator_reset)

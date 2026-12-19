@@ -1,10 +1,12 @@
-"""Rigify type instructions: give a bone a rigify type and its parameters."""
-
 from collections.abc import Sequence
 
 import bpy
 
 from .... import utils
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
 
 
 def _activate(rig: bpy.types.Object, pose_bone: bpy.types.PoseBone, rigify_type: str) -> None:
@@ -30,6 +32,11 @@ def _set_control_collection(rigify_parameters: bpy.types.PropertyGroup, control:
         _set_collection_reference(rigify_parameters, f"{control}_coll_refs", collection_name)
 
 
+# ---------------------------------------------------------------------------
+# Basic, Limb & Spine Types
+# ---------------------------------------------------------------------------
+
+
 def limbs_leg(
     rig: bpy.types.Object,
     bone: str,
@@ -37,7 +44,6 @@ def limbs_leg(
     fk_collection: str | None = None,
     tweak_collection: str | None = None,
 ) -> None:
-    """Rigify type limbs.leg."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -48,7 +54,6 @@ def limbs_leg(
 
 
 def basic_super_copy(rig: bpy.types.Object, bone: str, *, widget_type: str | None = None) -> None:
-    """Rigify type basic.super_copy: a simple control bone."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -89,7 +94,6 @@ def limbs_spline_tentacle(
     tweak_collection: str | None = None,
     sik_stretch_control: str | None = None,
 ) -> None:
-    """Rigify type limbs.spline_tentacle."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -108,7 +112,6 @@ def basic_copy_chain(
     make_deforms: bool | None = None,
     make_controls: bool | None = None,
 ) -> None:
-    """Rigify type basic.copy_chain."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -129,7 +132,6 @@ def limbs_arm(
     rotation_axis: str | None = None,
     auto_align_extremity: bool = False,
 ) -> None:
-    """Rigify type limbs.arm."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -150,7 +152,6 @@ def spines_basic_spine(
     tweak_collection: str | None = None,
     pivot_position: int | None = None,
 ) -> None:
-    """Rigify type spines.basic_spine."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -163,7 +164,6 @@ def spines_basic_spine(
 
 
 def spines_super_head(rig: bpy.types.Object, bone: str, *, tweak_collection: str | None = None) -> None:
-    """Rigify type spines.super_head."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -211,6 +211,11 @@ def limbs_super_palm(rig: bpy.types.Object, bone: str, *, palm_both_sides: bool 
         pose_bone.rigify_parameters.palm_both_sides = True
 
 
+# ---------------------------------------------------------------------------
+# Face & Skin Types
+# ---------------------------------------------------------------------------
+
+
 def _extra_layer(
     rig: bpy.types.Object,
     rigify_parameters: bpy.types.PropertyGroup,
@@ -242,14 +247,12 @@ def _skin_chain_parameters(
 
 
 def face_skin_eye(rig: bpy.types.Object, bone: str) -> None:
-    """Rigify type face.skin_eye."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if pose_bone:
         _activate(rig, pose_bone, "face.skin_eye")
 
 
 def face_skin_jaw(rig: bpy.types.Object, bone: str, *, jaw_mouth_influence: float | None = None) -> None:
-    """Rigify type face.skin_jaw."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -267,7 +270,6 @@ def skin_basic_chain(
     control_orientation_bone: str | None = None,
     use_scale: Sequence[bool] | None = None,
 ) -> None:
-    """Rigify type skin.basic_chain."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -296,7 +298,6 @@ def skin_stretchy_chain(
     primary_collection: str | None = None,
     secondary_collection: str | None = None,
 ) -> None:
-    """Rigify type skin.stretchy_chain."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -334,7 +335,6 @@ def skin_glue(
     add_constraint: str | None = None,
     add_constraint_influence: float | None = None,
 ) -> None:
-    """Rigify type skin.glue."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return
@@ -360,7 +360,6 @@ def skin_anchor(
     pivot_master_widget_type: str | None = None,
     hide: bool | None = None,
 ) -> None:
-    """Rigify type skin.anchor."""
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
         return

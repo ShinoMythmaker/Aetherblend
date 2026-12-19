@@ -1,5 +1,3 @@
-"""Clothing module: a skirt whose segments swing with the thighs and shins."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build skirt automation when all source skirt segments are present."""
-
     name = "FFXIV Player Clothing"
     _enabled: bool = False
     _source_bones = [
@@ -36,7 +32,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check skirt segments, update UI flags, and build skirt controls."""
         self._enabled = abi.require_bones(rig, self._source_bones, self.name)
         self.ui_flags = ("Skirt Automation",) if self._enabled else ()
         if not self._enabled:
@@ -216,7 +211,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure skirt controls and source mappings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:
@@ -281,7 +275,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the generated skirt automation helpers."""
         if not self._enabled:
             return
         # Skirt hierarchy
@@ -293,7 +286,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Configure skirt automation constraints and drivers."""
         if not self._enabled:
             return
         # Automation control

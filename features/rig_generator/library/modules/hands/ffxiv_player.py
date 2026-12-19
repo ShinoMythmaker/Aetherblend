@@ -1,5 +1,3 @@
-"""FFXIV player hands with optional IVCS finger tips."""
-
 import typing
 
 import bpy
@@ -46,7 +44,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the selected source bones and create palm and finger chains."""
         if self.toggles is None:
             raise ValueError(f"{self.name} requires template toggles")
         mode = self.toggles.ivcs
@@ -262,7 +259,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure finger controls, collections, and source mappings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:
@@ -375,7 +371,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the two generated palm controls on each side."""
         if not self._enabled:
             return
         # Palm hierarchy

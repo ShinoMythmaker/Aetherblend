@@ -2,12 +2,11 @@ import os
 from collections import defaultdict
 from collections.abc import Iterable
 from typing import Any
-from typing_extensions import Literal
 
 import bpy
+from typing_extensions import Literal
 
 from . import addon_dependencies
-
 
 MODES = Literal["OBJECT", "EDIT", "POSE"]
 

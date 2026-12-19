@@ -19,8 +19,6 @@ from ..modules.demo_module.demo_module import Module as DemoModule
 
 
 class AETHER_PG_demo_toggles(bpy.types.PropertyGroup):
-    """Stores Toggles for (FILE_NAME) Template"""
-
     mode: bpy.props.EnumProperty(
         name="Mode",
         description="Show basic settings or additional collection settings",
@@ -43,7 +41,6 @@ class AETHER_PG_demo_toggles(bpy.types.PropertyGroup):
 
 
 def get_ui_layout(toggles: bpy.types.PropertyGroup | None) -> list[BoneCollection]:
-    """Builds UI Layout for (FILE_NAME) Template"""
     if toggles is None:
         raise ValueError("The demo UI layout requires template toggles")
     if toggles.mode not in {"BASIC", "ADVANCED"}:

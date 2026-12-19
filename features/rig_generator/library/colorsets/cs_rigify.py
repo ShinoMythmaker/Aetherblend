@@ -1,5 +1,3 @@
-"""Rigify default color set."""
-
 from ...rigify.settings import ColorSet
 
 CS_RIGIFY = {

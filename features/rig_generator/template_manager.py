@@ -1,5 +1,3 @@
-"""Backend template lookup and rig generator construction."""
-
 import bpy
 
 from .definitions import Template
@@ -52,10 +50,8 @@ def get_rig_generator(aether_rig: bpy.types.PropertyGroup) -> AetherRigGenerator
 
 
 def register() -> None:
-    """Register this module's classes."""
     pass
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     pass

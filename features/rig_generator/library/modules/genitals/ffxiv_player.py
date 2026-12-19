@@ -1,5 +1,3 @@
-"""FFXIV player genital controls selected by sex and IVCS mode."""
-
 import bpy
 
 from .... import definitions
@@ -17,7 +15,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Select anatomy once and build only the requested genital controls."""
         self.parts = []
         if self.toggles is None:
             raise ValueError(f"{self.name} requires template toggles")
@@ -39,20 +36,17 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure only the anatomy selected during meta editing."""
         for part in self.parts:
             part.meta_pose(rig)
 
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Apply final hierarchy changes only to the selected anatomy."""
         for part in self.parts:
             part.final_edit(rig)
 
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Configure widgets only for the selected anatomy."""
         for part in self.parts:
             part.final_pose(rig)

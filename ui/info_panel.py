@@ -1,16 +1,12 @@
-"""Info panel shown above the feature panels."""
-
 import bpy
 
-from ..preferences import get_preferences
-from .tabs import get_active_tab_prop_name
+from ..preferences import visible_in_current_area
+from .tabs import ACTIVE_TAB_PROP_NAME
 
 GITHUB_URL = "https://github.com/ShinoMythmaker/Aetherblend"
 
 
 class AETHER_PT_ui_info(bpy.types.Panel):
-    """Addon Info Panel."""
-
     bl_label = " "
     bl_idname = "AETHER_PT_ui_info"
     bl_space_type = "VIEW_3D"
@@ -20,15 +16,7 @@ class AETHER_PT_ui_info(bpy.types.Panel):
 
     @classmethod
     def poll(cls, context: bpy.types.Context) -> bool:
-        prefs = get_preferences()
-        area = context.area
-        if area is None:
-            return True
-        if area.type == "VIEW_3D":
-            return prefs.show_n_panel == "ON"
-        if area.type == "PROPERTIES":
-            return prefs.show_properties_tool_tab == "ON"
-        return True
+        return visible_in_current_area(context)
 
     def draw_header(self, context: bpy.types.Context) -> None:
         self.layout.label(text="AetherBlend")
@@ -45,7 +33,6 @@ class AETHER_PT_ui_info(bpy.types.Panel):
         # Tab selector
         layout.separator()
         tabs = context.scene.aether_tabs
-        active_tab_prop = get_active_tab_prop_name(context)
 
         # Check if armature is selected
         armature = context.active_object
@@ -58,29 +45,27 @@ class AETHER_PT_ui_info(bpy.types.Panel):
             has_rig_id = rig_id is not None
 
         split = layout.split(factor=0.2, align=True)
-        split.prop_enum(tabs, active_tab_prop, "IMPORT_EXPORT", icon="FILE", text="")
+        split.prop_enum(tabs, ACTIVE_TAB_PROP_NAME, "IMPORT_EXPORT", icon="FILE", text="")
         split = split.split(factor=0.25, align=True)
         col = split.column(align=True)
         col.enabled = has_armature
-        col.prop_enum(tabs, active_tab_prop, "CPLUS", icon="MODIFIER", text="")
+        col.prop_enum(tabs, ACTIVE_TAB_PROP_NAME, "CPLUS", icon="MODIFIER", text="")
         split = split.split(factor=0.333, align=True)
         col = split.column(align=True)
         col.enabled = has_armature
-        col.prop_enum(tabs, active_tab_prop, "GENERATE", icon="POSE_HLT", text="")
+        col.prop_enum(tabs, ACTIVE_TAB_PROP_NAME, "GENERATE", icon="POSE_HLT", text="")
         split = split.split(factor=0.5, align=True)
         col = split.column(align=True)
         col.enabled = has_rig_id
-        col.prop_enum(tabs, active_tab_prop, "RIG_LAYERS", icon="BONE_DATA", text="")
+        col.prop_enum(tabs, ACTIVE_TAB_PROP_NAME, "RIG_LAYERS", icon="BONE_DATA", text="")
         col = split.column(align=True)
         col.enabled = has_rig_id
-        col.prop_enum(tabs, active_tab_prop, "RIG_UI", icon="PROPERTIES", text="")
+        col.prop_enum(tabs, ACTIVE_TAB_PROP_NAME, "RIG_UI", icon="PROPERTIES", text="")
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_PT_ui_info)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_PT_ui_info)

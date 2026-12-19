@@ -1,5 +1,3 @@
-"""Miqo'te and Viera ear controls selected by the template's ears property."""
-
 import bpy
 
 from .... import definitions
@@ -19,8 +17,6 @@ class Module(definitions.RigModule):
     _prefix: str = ""
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-
-        """Create controls for common earring bones"""
         common_earring_bones = [f"n_ear_{segment}_{side.source}" for side in definitions.SIDES for segment in "ab"]
         self._earring_bones_enabled = abi.require_bones(rig, common_earring_bones, self.name)
         if self._earring_bones_enabled:
@@ -40,7 +36,7 @@ class Module(definitions.RigModule):
                     parent=["EarRing_A{side.suffix}", f"n_ear_a_{side.source}"]
                 )
 
-        """Create default controls and, when selected, two-bone Viera chains."""
+        # Create default controls and, when selected, two-bone Viera chains.
         self._enabled = self._default_enabled = self._viera_enabled = False
         self._prefix = ""
         if self.toggles is None:
@@ -90,7 +86,6 @@ class Module(definitions.RigModule):
                 )
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure controls and map only the selected ears to deform bones."""
         if self._earring_bones_enabled:
             for side in definitions.SIDES:
                 abi.rigify.basic_super_copy(rig, f"EarRing_A{side.suffix}", widget_type="bone"),

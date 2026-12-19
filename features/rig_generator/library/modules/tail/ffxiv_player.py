@@ -1,5 +1,3 @@
-"""Tail module: a spline-driven tail with stretch control."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build a spline tail only when all source segments exist."""
-
     name = "FFXIV Player Tail"
     _enabled: bool = False
     _source_bones = [
@@ -22,7 +18,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Create the tail chain when its source bones are present."""
         self._enabled = abi.require_bones(rig, self._source_bones, self.name)
         if not self._enabled:
             return
@@ -36,7 +31,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure spline controls and source mappings."""
         if not self._enabled:
             return
         # Tail controls
@@ -53,7 +47,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Apply spline widgets only when this module built a tail."""
         if not self._enabled:
             return
         # Tail widgets

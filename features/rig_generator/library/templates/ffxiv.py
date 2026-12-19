@@ -1,5 +1,3 @@
-"""FFXIV player modules, persistent generation toggles, and curated UI layout."""
-
 import bpy
 
 from ...definitions import Template
@@ -11,8 +9,6 @@ from ..modules import arms, clothing, ears, face, general, genitals, hair, hands
 # ------------------------------
 
 class AETHER_PG_ffxiv_player_toggles(bpy.types.PropertyGroup):
-    """Stores Toggles for ffxiv Template"""
-
     ears: bpy.props.EnumProperty(
         name="Ears",
         items=[
@@ -65,7 +61,6 @@ class AETHER_PG_ffxiv_player_toggles(bpy.types.PropertyGroup):
 # ------------------------------
 
 def get_ui_layout(toggles: bpy.types.PropertyGroup | None) -> list[BoneCollection]:
-    """Builds UI Layout for ffxiv Template"""
     if toggles is None:
         raise ValueError("The FFXIV UI layout requires template toggles")
     if toggles.sex not in {"OFF", "MALE", "FEMALE"}:

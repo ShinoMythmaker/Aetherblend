@@ -1,5 +1,3 @@
-"""Spine module: torso, chest, neck and head with the pivot and hara links."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build the torso and head when the source spine is complete."""
-
     name = "FFXIV Player Spine"
     _enabled: bool = False
     _source_bones = [
@@ -24,7 +20,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the source spine and create torso and head controls."""
         self._enabled = abi.require_bones(rig, self._source_bones, self.name)
         if not self._enabled:
             return
@@ -56,7 +51,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure torso and head controls and deform mappings."""
         if not self._enabled:
             return
         # Torso and head controls
@@ -91,7 +85,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the retarget helper into the generated torso."""
         if not self._enabled:
             return
         # Retarget hierarchy
@@ -102,7 +95,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Configure chest widgets and root tracking."""
         if not self._enabled:
             return
         # Chest widgets and root tracking

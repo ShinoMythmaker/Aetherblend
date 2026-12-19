@@ -1,5 +1,3 @@
-"""Operators that convert and clean up a generated rig."""
-
 import bpy
 from bpy.types import Operator
 
@@ -193,14 +191,12 @@ class AETHER_OT_rig_edit_remove_game_support(Operator):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_rig_edit_remove_game_support)
     bpy.utils.register_class(AETHER_OT_rig_edit_delete_no_anim)
     bpy.utils.register_class(AETHER_OT_rig_edit_set_inherit_scale)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_rig_edit_delete_no_anim)
     bpy.utils.unregister_class(AETHER_OT_rig_edit_set_inherit_scale)
     bpy.utils.unregister_class(AETHER_OT_rig_edit_remove_game_support)

@@ -1,5 +1,3 @@
-"""Shared custom icon previews loaded from the add-on's assets."""
-
 from pathlib import Path
 
 import bpy.utils.previews
@@ -17,7 +15,6 @@ def get_icon_id(name: str) -> int:
 
 
 def register() -> None:
-    """Load the shared previews before registering their UI consumers."""
     global _previews
     if _previews is not None:
         raise RuntimeError("AetherBlend icons are already registered")
@@ -32,7 +29,6 @@ def register() -> None:
 
 
 def unregister() -> None:
-    """Release shared previews after unregistering their UI consumers."""
     global _previews
     if _previews is not None:
         bpy.utils.previews.remove(_previews)

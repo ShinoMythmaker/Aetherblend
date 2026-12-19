@@ -1,5 +1,3 @@
-"""Definitions a rig is built from: modules, templates and UI links."""
-
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Literal, NamedTuple
@@ -82,7 +80,6 @@ class UILink:
     )
 
     def eye_lid_control_draw(self, context: bpy.types.Context, layout: bpy.types.UILayout) -> None:
-
         armature = context.active_object
         rig_props = armature.aether_rig
         if rig_props.eye_lid_edit_mode:
@@ -93,7 +90,6 @@ class UILink:
         return
 
     def draw(self, context: bpy.types.Context, layout: bpy.types.UILayout) -> None:
-        """Draws the UI element for this link."""
         armature = context.active_object
         if not armature or armature.type != "ARMATURE":
             return

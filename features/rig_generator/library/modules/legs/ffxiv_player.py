@@ -1,5 +1,3 @@
-"""Leg module: IK/FK legs with knee and heel helpers."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build legs only when both source chains are available."""
-
     name = "FFXIV Player Legs"
     _enabled: bool = False
     _source_bones = [
@@ -27,7 +23,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the source bones and create both leg chains and helpers."""
         self._enabled = abi.require_bones(rig, self._source_bones, self.name)
         if not self._enabled:
             return
@@ -113,7 +108,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure leg controls, collections, and deform mappings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:
@@ -155,7 +149,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the generated knee helpers."""
         if not self._enabled:
             return
         for side in definitions.SIDES:
@@ -167,7 +160,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Configure knee tracking and leg stretch."""
         if not self._enabled:
             return
         for side in definitions.SIDES:

@@ -1,5 +1,3 @@
-"""Bone color sets available to templates."""
-
 from .cs_aetherblend import CS_AETHER_BLEND
 from .cs_autorigpro import CS_ARG
 from .cs_rigify import CS_RIGIFY

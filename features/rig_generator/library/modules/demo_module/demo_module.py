@@ -1,5 +1,3 @@
-"""Demonstrate direct rig instructions; collection display belongs in a UI layout."""
-
 import bpy
 
 from .... import definitions
@@ -7,15 +5,12 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Demonstrate module-owned validation and generation stages."""
-
     name = "Demo"
     _enabled: bool = False
 
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the demo source bone before creating its controls."""
         self._enabled = abi.require_bones(rig, ["j_example_bone"], self.name)
         if not self._enabled:
             return
@@ -26,7 +21,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure the demo controls and source mapping."""
         if not self._enabled:
             return
         # Demo controls
@@ -38,7 +32,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the demo tip to its generated deform bone."""
         if not self._enabled:
             return
         # Demo hierarchy
@@ -47,7 +40,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Add the demo tracking constraint and custom property."""
         if not self._enabled:
             return
         # Demo tracking and property

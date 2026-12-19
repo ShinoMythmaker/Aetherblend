@@ -1,5 +1,3 @@
-"""Bone collection and rig UI setting types."""
-
 from dataclasses import dataclass
 
 import bpy
@@ -17,7 +15,6 @@ class BoneCollection:
     visible: bool = True
 
     def create(self, armature: bpy.types.Object) -> bpy.types.BoneCollection | None:
-        """Create the bone collection in the armature."""
         if not armature or armature.type != "ARMATURE":
             print("[AetherBlend] Invalid armature provided for bone collection creation.")
             return None
@@ -29,7 +26,6 @@ class BoneCollection:
         return coll
 
     def create_ui(self, armature: bpy.types.Object) -> tuple[bpy.types.BoneCollection | None, bool]:
-        """Create the bone collection UI in the armature."""
         if not armature or armature.type != "ARMATURE":
             return None, False
 
@@ -57,7 +53,6 @@ class ColorSet:
     active: str = "#FFFF00"
 
     def add(self, armature: bpy.types.Object) -> None:
-        """Apply the color set to the given rigify armature."""
         if not armature or armature.type != "ARMATURE":
             print("[AetherBlend] Invalid armature provided for color set application.")
             return
@@ -80,7 +75,6 @@ class ColorSet:
         lv = len(hex_color)
 
         def srgb_to_linear(value: float) -> float:
-            """Convert sRGB to linear color space."""
             value = value / 255.0
             if value <= 0.04045:
                 return value / 12.92

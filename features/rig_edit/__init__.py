@@ -1,5 +1,3 @@
-"""Rig edit feature: convert and clean up a generated rig."""
-
 from . import operators, panels
 
 __all__ = ["operators", "panels"]

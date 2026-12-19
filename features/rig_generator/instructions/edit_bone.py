@@ -1,5 +1,3 @@
-"""Edit-mode instructions: create and parent bones."""
-
 import math
 import re
 from collections.abc import Sequence
@@ -7,6 +5,11 @@ from typing import Literal
 
 import bpy
 import mathutils
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
 
 Point = Literal["head", "tail"]
 Axis = Literal["X", "Y", "Z", "-X", "-Y", "-Z"]
@@ -93,6 +96,11 @@ def _create_bone(
         _assign_parent(rig, name, candidates, connected)
     else:
         _pending_parents.append((name, candidates, connected))
+
+
+# ---------------------------------------------------------------------------
+# Bone Creation
+# ---------------------------------------------------------------------------
 
 
 def connect(
@@ -228,10 +236,9 @@ def bridge(
     start_parent: BoneNames | None = None,
     connect_end: bool = True,
 ) -> None:
-    """Split the way from start_bone to end_bone with a bone at the midpoint shifted by an offset.
+    """Insert a bone at the offset midpoint between the start and end bones.
 
-    The start bone is shortened to end at the new bone, which continues to the head of the end bone.
-    With connect_end the end bone is attached to the new bone. start_parent re-parents the start bone.
+    Shorten the start bone to meet it; optionally connect the end or reparent the start.
     """
     edit_bones = rig.data.edit_bones
     edit_start = edit_bones.get(start_bone)
@@ -298,9 +305,9 @@ def heaviest_vertex(
     size_factor: float = 1.0,
     parent: BoneNames | None = None,
 ) -> None:
-    """Create an upright bone at the vertex of the mesh that the bone's vertex group weights the most.
+    """Create an upright bone at the mesh vertex most weighted to the given bone.
 
-    source_rig is the armature that deforms the mesh; the new bone is as long as the bone times size_factor.
+    `source_rig` deforms the mesh; `size_factor` scales the reference bone's length.
     """
     edit_reference = rig.data.edit_bones.get(bone)
     if not edit_reference:
@@ -353,6 +360,11 @@ def parallel(
     _create_bone(rig, name, head, head + direction * distance, parent, connected, roll)
 
 
+# ---------------------------------------------------------------------------
+# Parenting
+# ---------------------------------------------------------------------------
+
+
 def parent(rig: bpy.types.Object, bone: str, new_parent: BoneNames, *, connected: bool = False) -> None:
     """Parent a bone, retrying unresolved requests at the end of the edit phase."""
     candidates = _as_list(new_parent)
@@ -366,6 +378,11 @@ def resolve_pending_parents(rig: bpy.types.Object) -> None:
     for bone_name, candidates, connected in _pending_parents:
         _assign_parent(rig, bone_name, candidates, connected)
     _pending_parents.clear()
+
+
+# ---------------------------------------------------------------------------
+# Queries
+# ---------------------------------------------------------------------------
 
 
 def find_chains(rig: bpy.types.Object, pattern: str) -> list[list[str]]:

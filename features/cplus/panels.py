@@ -1,14 +1,10 @@
-"""Customize+ panels for C+ import and application."""
-
 import bpy
 
+from ...preferences import visible_in_current_area
 from ...ui.tabs import get_active_tab
-from ...ui.visibility import visible_in_current_area
 
 
 class AETHER_PT_CustomizePlus(bpy.types.Panel):
-    """Provide Customize+ controls for the active armature."""
-
     bl_label = "Customize Plus"
     bl_idname = "AETHER_PT_customize_plus"
     bl_space_type = "VIEW_3D"
@@ -18,7 +14,6 @@ class AETHER_PT_CustomizePlus(bpy.types.Panel):
 
     @classmethod
     def poll(cls, context: bpy.types.Context) -> bool:
-        """Show this panel for armatures with C+ settings in the C+ tab."""
         armature = context.active_object
         return bool(
             visible_in_current_area(context)
@@ -29,7 +24,6 @@ class AETHER_PT_CustomizePlus(bpy.types.Panel):
         )
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw the C+ import and apply controls."""
         armature = context.active_object
         if armature is None or armature.type != "ARMATURE":
             return
@@ -96,10 +90,8 @@ CLASSES = (AETHER_PT_CustomizePlus,)
 
 
 def register() -> None:
-    """Register C+ panels."""
     bpy.utils.register_class(AETHER_PT_CustomizePlus)
 
 
 def unregister() -> None:
-    """Unregister C+ panels."""
     bpy.utils.unregister_class(AETHER_PT_CustomizePlus)

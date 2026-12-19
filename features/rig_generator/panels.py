@@ -1,16 +1,12 @@
-"""Rig generation panel."""
-
 import bpy
 
+from ...preferences import visible_in_current_area
 from ...ui.tabs import get_active_tab
-from ...ui.visibility import visible_in_current_area
 from ...utils import addon_dependencies
 from . import template_manager
 
 
 class AETHER_PT_rig_generator_creation(bpy.types.Panel):
-    """Generation actions and settings for the active armature."""
-
     bl_label = "Create Rig"
     bl_idname = "AETHER_PT_rig_generator_creation"
     bl_space_type = "VIEW_3D"
@@ -34,7 +30,6 @@ class AETHER_PT_rig_generator_creation(bpy.types.Panel):
         )
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw generation actions and the selected template's persistent toggles."""
         addon_enabled = addon_dependencies.is_addon_enabled(module_name="rigify")
         if not addon_enabled:
             layout = self.layout
@@ -97,10 +92,8 @@ class AETHER_PT_rig_generator_creation(bpy.types.Panel):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_PT_rig_generator_creation)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_PT_rig_generator_creation)

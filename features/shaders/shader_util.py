@@ -1,5 +1,3 @@
-"""Helpers for building shader node trees."""
-
 import os
 from collections.abc import Iterable
 from pathlib import Path
@@ -11,8 +9,12 @@ _ASSET_DIR = Path(__file__).resolve().parents[2] / "assets" / "blend"
 _NODE_GROUPS_BLEND = _ASSET_DIR / "node_groups.blend"
 
 
+# ---------------------------------------------------------------------------
+# Node Groups & Sockets
+# ---------------------------------------------------------------------------
+
+
 def append_node_group(group_name: str) -> bpy.types.NodeTree:
-    """Append a node group from the add-on assets."""
     if not _NODE_GROUPS_BLEND.exists():
         raise FileNotFoundError(f"Node group asset not found: {_NODE_GROUPS_BLEND}")
 
@@ -25,7 +27,6 @@ def append_node_group(group_name: str) -> bpy.types.NodeTree:
 
 
 def add_node_group_to_node_tree(material: bpy.types.Material, node_group: bpy.types.NodeTree) -> bpy.types.Node:
-    """Add a group node to the material's node tree."""
     if not material.node_tree:
         raise ValueError(f"Material '{material.name}' does not have a node tree.")
 
@@ -38,7 +39,6 @@ def add_node_group_to_node_tree(material: bpy.types.Material, node_group: bpy.ty
 
 
 def remove_group_node_from_node_tree(node_tree: bpy.types.NodeTree, group_node_name: str) -> None:
-    """Remove a group node from the node tree by name."""
     group_node = node_tree.nodes.get(group_node_name)
     if group_node:
         node_tree.nodes.remove(group_node)
@@ -47,7 +47,6 @@ def remove_group_node_from_node_tree(node_tree: bpy.types.NodeTree, group_node_n
 def get_value_from_material_property(
     material: bpy.types.Material, property_name: str, default: Any = None, index: int | None = None
 ) -> Any:
-    """Read a value from a material's custom property."""
     if property_name in material:
         value = material[property_name]
         if index is not None:
@@ -62,10 +61,7 @@ def get_value_from_material_property(
 def connect_sockets(
     node_tree: bpy.types.NodeTree, group_node: bpy.types.Node, input_dict: dict, output_dict: dict
 ) -> None:
-    ###########
     # Connect Outputs
-    ###########
-    """Connect the group node sockets to the mapped nodes."""
     for output_name, connections in output_dict.items():
         output_socket = group_node.outputs.get(output_name)
         if not output_socket:
@@ -76,9 +72,7 @@ def connect_sockets(
             if not target_socket:
                 continue
             node_tree.links.new(output_socket, target_socket)
-    ############
     # Connect Inputs
-    ############
     for input_name, connections in input_dict.items():
         input_socket = group_node.inputs.get(input_name)
         if not input_socket:
@@ -92,7 +86,6 @@ def connect_sockets(
 
 
 def apply_material_property_to_socket(input_socket: bpy.types.NodeSocket, material_prop: Any) -> None:
-    """Apply a material custom property to a node input socket default value."""
     if material_prop is None:
         return
 
@@ -125,7 +118,6 @@ def apply_material_property_to_socket(input_socket: bpy.types.NodeSocket, materi
 def get_input_socket_by_node_name(
     node_tree: bpy.types.NodeTree, node_name: str, socket_name: str
 ) -> bpy.types.NodeSocket | None:
-    """Find an input socket on a named node."""
     for node in node_tree.nodes:
         if node.name == node_name:
             for socket in node.inputs:
@@ -137,13 +129,17 @@ def get_input_socket_by_node_name(
 def get_output_socket_by_node_name(
     node_tree: bpy.types.NodeTree, node_name: str, socket_name: str
 ) -> bpy.types.NodeSocket | None:
-    """Find an output socket on a named node."""
     for node in node_tree.nodes:
         if node.name == node_name:
             for socket in node.outputs:
                 if socket.name == socket_name:
                     return socket
     return None
+
+
+# ---------------------------------------------------------------------------
+# Dependencies & Mappings
+# ---------------------------------------------------------------------------
 
 
 def refresh_shader_dependency_state(
@@ -206,7 +202,6 @@ def find_material_by_property(
 
 
 def pop_default_mappings(material: bpy.types.Material, group_node: bpy.types.Node) -> None:
-    """Populate the group node from the default mappings."""
     inputs = group_node.inputs
     for input in inputs:
         material_prop = get_value_from_material_property(material, input.name)
@@ -217,7 +212,6 @@ def pop_default_mappings(material: bpy.types.Material, group_node: bpy.types.Nod
 def pop_custom_mappings(
     material: bpy.types.Material, group_node: bpy.types.Node, mapping: list[tuple[str, str, int | None]]
 ) -> None:
-    """Populate the group node from custom mappings."""
     for target_socket_name, material_prop_name, index in mapping:
         input = group_node.inputs.get(target_socket_name)
         if input is None:
@@ -237,8 +231,12 @@ def pop_custom_mappings(
             continue
 
 
+# ---------------------------------------------------------------------------
+# Shader Imports
+# ---------------------------------------------------------------------------
+
+
 def import_ffgear_shader(filepath: str, objects: Iterable[bpy.types.Object]) -> bool:
-    """Import FFGear shaders for the given objects."""
     for obj in objects:
         try:
             if obj and obj.type == "MESH":
@@ -263,7 +261,6 @@ def import_ffgear_shader(filepath: str, objects: Iterable[bpy.types.Object]) -> 
 
 
 def import_meddle_shader(filepath: str, objects: Iterable[bpy.types.Object]) -> bool:
-    """Import Meddle shaders for the given objects."""
     for obj in objects:
         try:
             if obj and obj.type == "MESH":

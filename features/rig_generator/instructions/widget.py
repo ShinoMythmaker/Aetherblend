@@ -1,5 +1,3 @@
-"""Widget instruction: set the custom shape of a bone."""
-
 import math
 
 import bpy

@@ -1,5 +1,3 @@
-"""Operator that exports the current pose."""
-
 import base64
 import json
 import math
@@ -18,7 +16,6 @@ from ...utils.axis_conversion import DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDAR
 
 
 def pose_export_image_items(_self: bpy.types.Operator, _context: bpy.types.Context) -> list[tuple[str, str, str]]:
-    """Return the enum items for the pose export preview image."""
     items = [("__NONE__", "None", "Do not embed an image")]
     for image in bpy.data.images:
         items.append((image.name, image.name, ""))
@@ -26,8 +23,6 @@ def pose_export_image_items(_self: bpy.types.Operator, _context: bpy.types.Conte
 
 
 class AETHER_OT_import_export_export_pose(Operator, ExportHelper):
-    """Export a pose using the standard Blender-to-FFXIV coordinate conversion."""
-
     bl_idname = "aether.import_export_export_pose"
     bl_label = "Export to Pose File"
     bl_description = "Exports armature pose into a .pose file"
@@ -111,7 +106,6 @@ class AETHER_OT_import_export_export_pose(Operator, ExportHelper):
         return super().invoke(context, event)
 
     def draw(self, _context: bpy.types.Context) -> None:
-        """Draw pose metadata and preview controls."""
         layout = self.layout
 
         pose_box = layout.box()
@@ -127,6 +121,10 @@ class AETHER_OT_import_export_export_pose(Operator, ExportHelper):
                 pose_box.prop(self, "preview_image_name")
             elif self.preview_source == "EXTERNAL_FILE":
                 pose_box.prop(self, "preview_external_path")
+
+    # ---------------------------------------------------------------------------
+    # Preview Image
+    # ---------------------------------------------------------------------------
 
     def _encode_image_to_base64(self, context: bpy.types.Context, image: bpy.types.Image) -> str | None:
         if not image:
@@ -240,8 +238,11 @@ class AETHER_OT_import_export_export_pose(Operator, ExportHelper):
 
         return None
 
+    # ---------------------------------------------------------------------------
+    # Export
+    # ---------------------------------------------------------------------------
+
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Write the active pose in FFXIV coordinates with its metadata."""
         armature = context.object
         if not armature or armature.type != "ARMATURE":
             self.report({"ERROR"}, "No armature selected")
@@ -304,10 +305,8 @@ class AETHER_OT_import_export_export_pose(Operator, ExportHelper):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_import_export_export_pose)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_import_export_export_pose)

@@ -1,5 +1,3 @@
-"""Operators that apply shaders to materials."""
-
 from typing import ClassVar
 
 import bpy
@@ -45,6 +43,11 @@ _LIMBAL_SHADER_CUSTOM_MAPPING = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Eye Shaders
+# ---------------------------------------------------------------------------
+
+
 class AETHER_OT_shaders_iris(bpy.types.Operator):
     bl_idname = "aether.shaders_iris"
     bl_label = "Set Up Iris"
@@ -59,9 +62,7 @@ class AETHER_OT_shaders_iris(bpy.types.Operator):
                 self.report({"ERROR"}, "Please select an armature object.")
                 return {"CANCELLED"}
 
-            #####
             # Get Material
-            #####
             meshes = find_meshes(armature)
             if not meshes:
                 self.report({"ERROR"}, "No meshes found using the selected armature.")
@@ -76,40 +77,28 @@ class AETHER_OT_shaders_iris(bpy.types.Operator):
 
             eye_material = eyes[0][1]
 
-            #####
             # Add needed Custom Properties to Meshes
-            #####
             for obj, material in eyes:
                 for prop_name, default_value in _IRIS_SHADER_CUSTOM_PROPERTIES:
                     if prop_name not in obj:
                         obj[prop_name] = default_value
 
-            #####
             # Append Node Group and Add to Material
-            #####
             node_group = shader_util.append_node_group(self.group_name)
             group_node = shader_util.add_node_group_to_node_tree(eye_material, node_group)
 
-            #####
             # Apply material properties to node group inputs
-            #####
             shader_util.pop_default_mappings(eye_material, group_node)
 
-            ####
             # Apply custom Mapping
-            ####
             shader_util.pop_custom_mappings(eye_material, group_node, _IRIS_SHADER_CUSTOM_MAPPINGS)
 
-            #####
-            ## Connect node group
-            #####
+            # Connect node group
             shader_util.connect_sockets(
                 eye_material.node_tree, group_node, _IRIS_SHADER_INPUT_CONNECTIONS, _IRIS_SHADER_OUTPUT_CONNECTIONS
             )
 
-            #####
             # Style
-            #####
             group_node.location = (-1100, -600)
             group_node.width = 300
 
@@ -139,9 +128,7 @@ class AETHER_OT_shaders_limbal(bpy.types.Operator):
                 self.report({"ERROR"}, "Please select an armature object.")
                 return {"CANCELLED"}
 
-            #####
             # Get Material
-            #####
             meshes = find_meshes(armature)
             if not meshes:
                 self.report({"ERROR"}, "No meshes found using the selected armature.")
@@ -156,33 +143,23 @@ class AETHER_OT_shaders_limbal(bpy.types.Operator):
 
             eye_material = eyes[0][1]
 
-            #####
             # Append Node Group and Add to Material
-            #####
             shader_util.remove_group_node_from_node_tree(eye_material.node_tree, self.group_name)
             node_group = shader_util.append_node_group(self.group_name)
             group_node = shader_util.add_node_group_to_node_tree(eye_material, node_group)
 
-            #####
             # Apply material properties to node group inputs
-            #####
             shader_util.pop_default_mappings(eye_material, group_node)
 
-            ####
             # Apply custom Mapping
-            ####
             shader_util.pop_custom_mappings(eye_material, group_node, _LIMBAL_SHADER_CUSTOM_MAPPING)
 
-            #####
-            ## Connect node group
-            #####
+            # Connect node group
             shader_util.connect_sockets(
                 eye_material.node_tree, group_node, _LIMBAL_SHADER_INPUT_CONNECTIONS, _LIMBAL_SHADER_OUTPUT_CONNECTIONS
             )
 
-            #####
             # Style
-            #####
             group_node.location = (-0, -1450)
             group_node.width = 220
 
@@ -196,6 +173,11 @@ class AETHER_OT_shaders_limbal(bpy.types.Operator):
         except ValueError as e:
             self.report({"ERROR"}, str(e))
         return {"FINISHED"}
+
+
+# ---------------------------------------------------------------------------
+# Gear Shaders
+# ---------------------------------------------------------------------------
 
 
 class AETHER_OT_shaders_ffgear(bpy.types.Operator):
@@ -304,8 +286,12 @@ class AETHER_OT_shaders_meddle(bpy.types.Operator):
         return {"FINISHED"}
 
 
+# ---------------------------------------------------------------------------
+# Register/Unregister
+# ---------------------------------------------------------------------------
+
+
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_shaders_iris)
     bpy.utils.register_class(AETHER_OT_shaders_limbal)
     bpy.utils.register_class(AETHER_OT_shaders_ffgear)
@@ -313,7 +299,6 @@ def register() -> None:
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_shaders_iris)
     bpy.utils.unregister_class(AETHER_OT_shaders_limbal)
     bpy.utils.unregister_class(AETHER_OT_shaders_ffgear)

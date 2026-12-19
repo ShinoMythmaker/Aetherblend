@@ -1,9 +1,7 @@
-"""Panel for editing a generated rig."""
-
 import bpy
 
+from ...preferences import visible_in_current_area
 from ...ui.tabs import get_active_tab
-from ...ui.visibility import visible_in_current_area
 
 
 class AETHER_PT_rig_edit_manipulation(bpy.types.Panel):
@@ -83,10 +81,8 @@ class AETHER_PT_rig_edit_manipulation(bpy.types.Panel):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_PT_rig_edit_manipulation)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_PT_rig_edit_manipulation)

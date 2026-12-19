@@ -1,5 +1,3 @@
-"""The rig generation pipeline: runs rig modules and rigify."""
-
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -67,7 +65,6 @@ class AetherRigGenerator:
         armature: bpy.types.Object,
         cleanup_existing: Callable[[], object] | None = None,
     ) -> RigGenerationState | None:
-        """Build and configure a meta rig for this generator."""
         if not self._prepare_source_armature(armature, cleanup_existing):
             return None
 
@@ -96,7 +93,6 @@ class AetherRigGenerator:
     # Rigify generation pipeline
     # ------------------------------
     def generate_rigify_rig(self, state: RigGenerationState) -> bool:
-        """Run rigify generation and apply post-generation setup."""
         armature = state.armature
         meta_rig = state.meta_rig
 

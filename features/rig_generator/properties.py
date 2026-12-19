@@ -1,5 +1,3 @@
-"""Rig generator property groups."""
-
 import bpy
 
 from . import template_manager
@@ -15,8 +13,6 @@ class AETHER_PG_rig_generator_string_item(bpy.types.PropertyGroup):
 
 
 class AETHER_PG_rig_generator_rig(bpy.types.PropertyGroup):
-    """Persistent generation settings stored on an armature object."""
-
     meta_rig: bpy.props.PointerProperty(
         name="Meta Rig",
         type=bpy.types.Object,
@@ -74,7 +70,6 @@ class AETHER_PG_rig_generator_rig(bpy.types.PropertyGroup):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_PG_rig_generator_string_item)
     bpy.utils.register_class(AETHER_PG_rig_generator_rig)
     for toggle_class in _TOGGLE_CLASSES:
@@ -84,7 +79,6 @@ def register() -> None:
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     if hasattr(bpy.types.Object, "aether_rig"):
         del bpy.types.Object.aether_rig
     for toggle_class in reversed(_TOGGLE_CLASSES):
