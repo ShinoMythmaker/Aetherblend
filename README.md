@@ -101,8 +101,8 @@ These are the features planned for 1.0, nothing is set in stone and we are still
 ---
 
 <p align="center">
-  <a href="https://ko-fi.com/mythmakerstudio"><img width="240" alt="Ko-fi" src="docs/assets/img/btn-kofi.svg" /></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://www.patreon.com/ShinoMythmaker"><img width="240" alt="Patreon" src="docs/assets/img/btn-patreon.svg" /></a>
+  <a href="https://ko-fi.com/mythmakerstudio"><img width="49%" alt="Ko-fi" src="docs/assets/img/btn-kofi.svg" /></a>
+  <a href="https://www.patreon.com/ShinoMythmaker"><img width="49%" alt="Patreon" src="docs/assets/img/btn-patreon.svg" /></a>
 </p>
 
 ---
