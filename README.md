@@ -101,8 +101,8 @@ These are the features planned for 1.0, nothing is set in stone and we are still
 ---
 
 <p align="center">
-  <a href="https://ko-fi.com/mythmakerstudio"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" /></a>&nbsp;&nbsp;
-  <a href="https://www.patreon.com/ShinoMythmaker"><img alt="Join on Patreon" src="https://img.shields.io/badge/Patreon-Join%20us-FF424D?style=for-the-badge&logo=patreon&logoColor=white" /></a>
+  <a href="https://ko-fi.com/mythmakerstudio"><img width="240" alt="Ko-fi" src="docs/assets/img/btn-kofi.svg" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.patreon.com/ShinoMythmaker"><img width="240" alt="Patreon" src="docs/assets/img/btn-patreon.svg" /></a>
 </p>
 
 ---
@@ -121,4 +121,8 @@ These are the features planned for 1.0, nothing is set in stone and we are still
 <p align="center">
   <a href="https://aetherblend.mythmaker-studio.com/">AetherBlend</a> made by <a href="https://mythmaker-studio.com/">Mythmaker Studio</a><br>
   <em>Available for commissions</em>
+</p>
+
+<p align="center">
+  <sub>AetherBlend is a fan-made project and is not affiliated with, endorsed by, or sponsored by Square Enix. FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd. All game content and assets remain the property of their respective owners.</sub>
 </p>
