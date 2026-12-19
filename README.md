@@ -31,13 +31,13 @@ Currently in beta; tools and workflows are still being refined.
 
 ## About AetherBlend
 
-AetherBlend started as an IK rig generator and has grown into a broader toolkit for working with FFXIV in Blender. It supports both game modding and creative work in Blender, with game compatibility at the core of its design.
+AetherBlend started as an IK rig generator and has grown into a broader toolkit for working with FFXIV in Blender. It supports both game modding and creative work in Blender, making it fast and easy to get your work done.
 
-The add-on is still in beta, and its tools and workflows are being refined.
+The addon is still in beta and we are still actively working on bringing all features to a healthy and polished state.
 
 ## A rig built around your character
 
-AetherBlend adapts Rigify to FFXIV's armature, adding controls and generating a metarig fitted to your character's proportions and custom scaling.
+AetherBlend adapts Rigify to FFXIV's armature, adding controls and generating a metarig fitted to your character's proportions and c+.
 
 The original game bones are linked to the control rig rather than replaced, preserving game compatibility while giving you Blender controls for posing and animation.
 
@@ -58,7 +58,7 @@ The original game bones are linked to the control rig rather than replaced, pres
     </td>
     <td colspan="2" valign="middle">
       <h3>Blender-FFXIV backwards compatible</h3>
-      <p>Game compatibility is central to AetherBlend, including pose export for GPose and animation export for modding.</p>
+      <p>AetherBlend can be used for GPose and animation export for modding.</p>
       <p>The goal is to keep poses and motion consistent between Blender and FFXIV.</p>
     </td>
   </tr>
@@ -66,7 +66,7 @@ The original game bones are linked to the control rig rather than replaced, pres
 
 ## Road to 1.0
 
-The feature scope for 1.0. Available tools are still being refined during beta.
+These are the features planned for 1.0, nothing is set in stone and we are still working on making everything smooth. 
 
 ### Available in beta
 
@@ -97,6 +97,11 @@ The feature scope for 1.0. Available tools are still being refined during beta.
 - [sleepybunny](https://github.com/sleepybnuuy), whose [bustomize](https://github.com/sleepybnuuy/bustomize) provided the foundation for AetherBlend's C+ application.
 
 - The AetherBlend, [Mektools](https://github.com/MekuMaki/Mektools) and [Mythtools](https://github.com/ShinoMythmaker/Myth-Tools) communities, and our Patreon supporters, for their continued support.
+
+<p align="center">
+  <a href="https://ko-fi.com/mythmakerstudio"><img width="240" alt="Support on Ko-fi" src="docs/assets/img/btn-kofi.svg" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.patreon.com/ShinoMythmaker"><img width="240" alt="Join on Patreon" src="docs/assets/img/btn-patreon.svg" /></a>
+</p>
 
 ---
 
