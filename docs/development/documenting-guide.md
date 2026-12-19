@@ -4,10 +4,6 @@ title: Documenting Guide
 
 # Documenting Guide
 
-Write only useful task guides for users and practical setup pages for contributors.
-Put user workflows in **Guides**, feature reference in **Wiki**, and contributor
-workflows in **Development**.
-
 The site is built with [VitePress](https://vitepress.dev/) from the Markdown in
 `docs/`. The built site is not committed; GitHub Actions builds and publishes it.
 
@@ -20,10 +16,9 @@ cd docs
 npm install
 ```
 
-## Choose and Edit a Page
+## Edit a Page
 
-First update an existing guide if it covers the workflow. Add a page only for
-a distinct user task, feature reference, or contributor workflow. Pages live in
+ Pages are in
 `docs/guides/`, `docs/wiki/` and `docs/development/`; `docs/index.md` is the landing page.
 
 ```markdown
@@ -43,16 +38,15 @@ New pages are **not** added to the navigation automatically. Add them to the
 - Link to other pages with a relative path and no extension, like `[Style Guide](./style-guide)`
   or `[Installation](../guides/installation)`.
 - Images go in `docs/public/img/` and are used as `/img/name.png`.
-- Keep pages short. A guide should list prerequisites, give numbered steps and say what success looks like.
 
 VitePress supports extras such as `::: tip` containers; see its
 [Markdown reference](https://vitepress.dev/guide/markdown).
 
 ## Author Variables
 
-Use double braces in Markdown or frontmatter, for example `\{\{blender_min}}` or
+Use double braces in Markdown or HTML, for example `\{\{blender_min}}` or
 `[Download AetherBlend](\{\{latest_release_zip}})`. They are replaced when the
-site is built, including the hero buttons on `docs/index.md`.
+site is built.
 
 | Variable | Value |
 |----------|-------|
@@ -73,11 +67,11 @@ site is built, including the hero buttons on `docs/index.md`.
 Release values come from the shared Blender repository's newest release
 compatible with AetherBlend's minimum Blender version, not an independent
 GitHub "latest" lookup. `*_repo` links add the repository and Blender-version
-parameters to the ZIP URL; they are not repository JSON URLs. `meddle_*` means
-the **Meddle Tools Blender add-on**, not the Meddle game plugin.
+parameters to the ZIP URL; they are not repository JSON URLs.
 
 The values are loaded in `docs/.vitepress/facts.mts`. To show placeholder syntax
 literally in text or inline code, prefix each opening brace with a backslash.
+
 Don't use placeholders inside fenced code blocks.
 
 ## Preview and Build

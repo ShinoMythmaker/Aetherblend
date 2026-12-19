@@ -3,8 +3,9 @@ title: Style Guide
 ---
 # Style Guide
 
-Welcome! Keep changes focused and code easy to read. These are the essentials;
-Ruff handles the formatting details.
+Hi, welcome to the StyleGuide. this is mainly here for my sanity. If you want to contribute dont be scared of them. 
+We have ruff rules to keep import orders tidy and to keep you from using wildcard imports (cause i dont like them)
+Most modules should not need a docstring aswell as functions that are self explanatory like register. 
 
 ## 1. Feature layout
 
