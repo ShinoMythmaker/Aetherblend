@@ -1,5 +1,3 @@
-"""Armature helpers."""
-
 from collections.abc import Iterable, Iterator
 from types import SimpleNamespace
 from typing import Any
@@ -7,6 +5,10 @@ from typing import Any
 import bpy
 
 from . import b_collection  # noqa: F401  (used as utils.armature.b_collection)
+
+# ---------------------------------------------------------------------------
+# Lookup & Reset
+# ---------------------------------------------------------------------------
 
 
 def _select_single(obj: bpy.types.Object) -> None:
@@ -112,6 +114,11 @@ def restore_bone_parenting(armature: bpy.types.Object, parent_map: dict[str, str
         bpy.ops.object.mode_set(mode=original_mode)
 
 
+# ---------------------------------------------------------------------------
+# Armature Operations
+# ---------------------------------------------------------------------------
+
+
 def _apply_as_shapekey(
     mesh_obj: bpy.types.Object,
     armature_obj: bpy.types.Object,
@@ -191,6 +198,11 @@ def join(src: bpy.types.Object, target: bpy.types.Object) -> None:
     target.select_set(True)
     bpy.context.view_layer.objects.active = target
     bpy.ops.object.join()
+
+
+# ---------------------------------------------------------------------------
+# Bone Helpers
+# ---------------------------------------------------------------------------
 
 
 def _set_mode(obj: bpy.types.Object, mode: str) -> str:
@@ -398,6 +410,11 @@ def reset_bone_transforms(armature: bpy.types.Object, bone_names: list[str]) -> 
             pose_bone.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
             pose_bone.scale = (1.0, 1.0, 1.0)
     _set_mode(armature, original_mode)
+
+
+# ---------------------------------------------------------------------------
+# Namespaces
+# ---------------------------------------------------------------------------
 
 
 bone = SimpleNamespace(

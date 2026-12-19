@@ -1,9 +1,7 @@
-"""Bone collection helpers."""
-
 import bpy
 
 
-def _get_collection_bone_names(armature: bpy.types.Object, collection_name: str) -> set[str]:
+def get_bone_names_from_collection(armature: bpy.types.Object, collection_name: str) -> set[str]:
     """Return the names of bones assigned to a collection, with edit-mode fallback."""
     target_coll = armature.data.collections.get(collection_name)
     if not target_coll:
@@ -39,11 +37,11 @@ def assign_bones(armature: bpy.types.Object, bone_names: list[str], collection_n
 
 def get_bones(armature: bpy.types.Object, collection_name: str) -> dict[str, bpy.types.Bone]:
     """Return a dictionary of bone names to data bones contained within a collection."""
-    bone_names = _get_collection_bone_names(armature, collection_name)
+    bone_names = get_bone_names_from_collection(armature, collection_name)
     return {bone_name: armature.data.bones.get(bone_name) for bone_name in bone_names if bone_name in armature.data.bones}
 
 
 def get_pose_bones(armature: bpy.types.Object, collection_name: str) -> dict[str, bpy.types.PoseBone]:
     """Return pose bones assigned to the named bone collection."""
-    bone_names = _get_collection_bone_names(armature, collection_name)
+    bone_names = get_bone_names_from_collection(armature, collection_name)
     return {bone_name: armature.pose.bones.get(bone_name) for bone_name in bone_names if bone_name in armature.pose.bones}

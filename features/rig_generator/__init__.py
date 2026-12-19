@@ -1,5 +1,3 @@
-"""Rig generator feature: build a rig from a template of rig modules."""
-
 from . import (
     definitions,
     generator,

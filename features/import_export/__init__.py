@@ -1,5 +1,3 @@
-"""Import and export feature: import FFXIV characters, export poses and animations."""
-
 from . import export_anim, export_pose, import_character, panels
 
 __all__ = ["export_anim", "export_pose", "import_character", "panels"]

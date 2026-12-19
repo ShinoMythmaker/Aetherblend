@@ -1,5 +1,3 @@
-"""Property definitions for the Customize+ feature."""
-
 import bpy
 
 
@@ -17,13 +15,11 @@ class AETHER_PROP_CustomizePlus(bpy.types.PropertyGroup):
 
 
 def register() -> None:
-    """Register C+ settings on Blender objects."""
     bpy.utils.register_class(AETHER_PROP_CustomizePlus)
     bpy.types.Object.aether_cplus = bpy.props.PointerProperty(type=AETHER_PROP_CustomizePlus)
 
 
 def unregister() -> None:
-    """Remove C+ settings from Blender objects."""
     if hasattr(bpy.types.Object, "aether_cplus"):
         del bpy.types.Object.aether_cplus
     bpy.utils.unregister_class(AETHER_PROP_CustomizePlus)

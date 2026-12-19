@@ -1,5 +1,3 @@
-"""Character import operators."""
-
 import bpy
 from bpy.props import BoolProperty, StringProperty
 
@@ -11,8 +9,6 @@ from ...utils.axis_conversion import DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDAR
 
 
 class AETHER_OT_import_export_import_character(bpy.types.Operator):
-    """Import a character using the standard FFXIV-to-Blender bone orientation."""
-
     bl_idname = "aether.import_export_import_character"
     bl_label = "Import Character"
     bl_description = "Import a character model into Blender with various options"
@@ -63,6 +59,11 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         name="Create Backup Armature",
         description="Create a backup armature for C+ reversion after import",
         default=True,
+    )  # type: ignore
+    s_disable_axis_conversion: BoolProperty(
+        name="Disable Axis Conversion",
+        description="Disables the automatic axis conversion on import",
+        default=False,
     )  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:
@@ -179,8 +180,11 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         split.label(text=" ")
         split.prop(self, "s_create_backup_armature")
 
+        split = col.split(factor=indent)
+        split.label(text=" ")
+        split.prop(self, "s_disable_axis_conversion")
+
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Import and prepare the model with the standard bone-axis conversion."""
         bpy.context.window.cursor_set("WAIT")
 
         if not self.filepath or not (
@@ -240,7 +244,8 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
             clear_animation_data(armature)
             utils.armature.reset_pose_bones(armature)
 
-            utils.axis_conversion.apply_bone_axis_to_armature(armature, DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDARY_BONE_AXIS)
+            if not self.s_disable_axis_conversion:
+                utils.axis_conversion.apply_bone_axis_to_armature(armature, DEFAULT_PRIMARY_BONE_AXIS, DEFAULT_SECONDARY_BONE_AXIS)
 
             bpy.context.view_layer.objects.active = armature
             bpy.ops.object.mode_set(mode="EDIT")
@@ -248,7 +253,7 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
             bpy.ops.armature.assign_to_collection(new_collection_name="Original")
             bpy.ops.object.mode_set(mode="OBJECT")
 
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
 
             if self.s_create_backup_armature:
                 try:
@@ -307,7 +312,6 @@ def apply_pose_to_rest_pose(armature: bpy.types.Object) -> None:
 
 
 def clear_animation_data(armature: bpy.types.Object) -> None:
-    """Clear animation data from armature."""
     anim_data = armature.animation_data
     if not anim_data:
         print(f"[AetherBlend] Armature {armature.name} has no animation data.")
@@ -320,10 +324,8 @@ def clear_animation_data(armature: bpy.types.Object) -> None:
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_import_export_import_character)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_import_export_import_character)

@@ -1,5 +1,3 @@
-"""Links between rig UI controls and the bones they drive."""
-
 from ..definitions import UILink
 
 # ---------------------------------------------------------------------------

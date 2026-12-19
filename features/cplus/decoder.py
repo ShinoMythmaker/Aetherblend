@@ -1,5 +1,3 @@
-"""Decode Customize+ data and apply its model-space transforms to Blender bones."""
-
 import base64
 import json
 import math
@@ -22,9 +20,9 @@ _ROTATION_EDIT_EPSILON = mathutils.Vector((0.1, 0.0, 0.0)).x
 _MATRIX_ERROR_TOLERANCE = 2e-5
 
 
-########
-# C+ String Decoding
-########
+# ---------------------------------------------------------------------------
+# Customize+ Data Parsing
+# ---------------------------------------------------------------------------
 
 
 def _get_bones(cplus_data: Mapping[str, Any]) -> dict[str, Any]:
@@ -71,9 +69,9 @@ def get_bone_values(cplus_dict: dict[str, Any], value_key: str) -> dict[str, dic
     return result
 
 
-########
-# C+ Bone Data
-########
+# ---------------------------------------------------------------------------
+# Customize+ Bone Transform Utilities
+# ---------------------------------------------------------------------------
 
 
 def _transform_vector(data: Mapping[str, Any], key: str) -> mathutils.Vector:
@@ -150,9 +148,10 @@ class _BoneTransform:
         return translation_edited or rotation_edited or scale_edited or child_scale_edited
 
 
-########
+# ---------------------------------------------------------------------------
 # Model-Space Transform Math
-########
+# ---------------------------------------------------------------------------
+
 
 # Mirrors BoneTransform and ModelBone in Customize+
 # Incase anyone is curious here are the main references to the relevant C+ source files:
@@ -224,17 +223,13 @@ def calculate_model_transforms(
     translation_factor: float = 1.0,
 ) -> dict[str, mathutils.Matrix]:
     """Evaluate C+ edits in game model space, independently of Blender parenting."""
-    ########
     # Read Bone Edits
-    ########
     bone_data = _get_bones(cplus_data)
     if not math.isfinite(translation_factor) or translation_factor <= 0:
         raise ValueError("Translation unit factor must be positive and finite")
     edits = {name: _BoneTransform.from_data(name, data) for name, data in bone_data.items()}
 
-    ########
     # Transform Bones and Propagate Changes
-    ########
     model_matrices = {name: matrix.copy() for name, matrix in matrices.items()}
     root_edit = None
     for bone_name in model_matrices:
@@ -277,9 +272,7 @@ def calculate_model_transforms(
             propagate_scale,
         )
 
-    ########
     # Apply Root Transform to the Whole Actor
-    ########
     if root_edit is not None:
         root_scale = root_edit.scale
         root_matrix = mathutils.Matrix.Identity(4)
@@ -291,9 +284,10 @@ def calculate_model_transforms(
     return model_matrices
 
 
-########
+# ---------------------------------------------------------------------------
 # Apply Transforms to Blender
-########
+# ---------------------------------------------------------------------------
+
 
 
 def apply_transforms(
@@ -313,9 +307,7 @@ def apply_transforms(
     target_bones = dict(bones) if bones is not None else {bone.name: bone for bone in armature.pose.bones}
     ordered_bones = sorted(armature.pose.bones, key=lambda bone: len(bone.parent_recursive))
 
-    ########
     # Convert Blender Bones to Game Coordinates
-    ########
     bone_axis_correction = get_import_correction_matrix(primary_axis, secondary_axis)
     inverse_bone_axis_correction = bone_axis_correction.inverted()
     game_to_blender = mathutils.Matrix.Rotation(math.pi / 2, 4, "X") if gltf_model_space else mathutils.Matrix.Identity(4)
@@ -332,9 +324,7 @@ def apply_transforms(
     game_targets = calculate_model_transforms(game_matrices, parents, filtered_data, translation_factor)
     blender_targets = {name: game_to_blender @ matrix @ bone_axis_correction for name, matrix in game_targets.items()}
 
-    ########
     # Solve and Apply Blender Pose
-    ########
     original_inheritance = {bone.name: bone.bone.inherit_scale for bone in ordered_bones}
     original_pose_basis = {bone.name: bone.matrix_basis.copy() for bone in ordered_bones}
     pose_applied = False
@@ -374,13 +364,13 @@ def apply_transforms(
     return original_inheritance
 
 
-########
+# ---------------------------------------------------------------------------
 # MCDF File Reading
-########
+# ---------------------------------------------------------------------------
+
 
 
 def read_size(reader: BinaryIO, size: int) -> int | None:
-    """Read a little-endian integer of the requested byte size."""
     data = reader.read(size)
     return int.from_bytes(data, byteorder="little") if data else None
 
@@ -433,7 +423,6 @@ def get_chunk(reader: BinaryIO) -> bytes | None:
 
 
 def get_mcdf_cplus(path: str) -> str | None:
-    """Extract the Customize+ string from an MCDF file."""
     try:
         contents = bytearray()
         with open(path, "rb") as source:

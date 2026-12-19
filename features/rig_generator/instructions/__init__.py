@@ -1,5 +1,3 @@
-"""Instructions a rig module uses to build a rig in Blender."""
-
 from . import constraints, rigify
 from .driver import PropertyVariable, TransformVariable, driver, object_driver
 from .edit_bone import (

@@ -1,5 +1,3 @@
-"""Operators for applying and managing Customize+ armature data."""
-
 import warnings
 
 import bpy
@@ -10,20 +8,19 @@ from ... import utils
 from ...preferences import get_preferences
 from . import decoder
 
+# ---------------------------------------------------------------------------
+# Apply
+# ---------------------------------------------------------------------------
+
 
 class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
-    """Apply a Customize+ string to an armature."""
-
     bl_label = "Apply C+ Bone Transforms"
     bl_idname = "aether.q_apply_cplus_string"
     bl_description = "Apply C+ transforms to the armature and bake them to a shapekey."
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Decode and apply the active armature's Customize+ data."""
-        ########
         # Check Armature and C+ Settings
-        ########
         armature = context.active_object
         if armature is None or armature.type != "ARMATURE":
             self.report({"ERROR"}, "Please select a valid armature.")
@@ -40,9 +37,7 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
             self.report({"ERROR"}, "Revert the existing C+ changes before applying another string.")
             return {"CANCELLED"}
 
-        ########
         # Decode C+ String and Check Bones
-        ########
         cplus_data = decoder.decode_cplus_string(settings.code)
 
         original_bones = utils.armature.b_collection.get_pose_bones(armature, "Original")
@@ -53,9 +48,7 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
         if missing_bones:
             self.report({"WARNING"}, f"C+ bones absent from Original collection: {', '.join(missing_bones)}")
 
-        ########
         # Check Meshes and Save Original State
-        ########
         meshes = utils.armature.find_meshes(armature)
         for mesh in meshes:
             modifiers = [modifier for modifier in mesh.modifiers if modifier.type == "ARMATURE" and modifier.object == armature]
@@ -76,10 +69,8 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
             bone.name: (bone.head_local.copy(), bone.tail_local.copy(), bone.matrix_local.copy()) for bone in armature.data.bones
         }
 
-        ########
         # Apply Transforms and Bake Shapekeys
-        ########
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
         utils.armature.reset_pose_bones(armature)
         applied = False
         try:
@@ -99,10 +90,8 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
             self.report({"ERROR"}, f"Failed to apply C+ transforms: {exc}")
             return {"CANCELLED"}
         finally:
-            ########
             # Restore State and Clean Up
-            ########
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="OBJECT")
             if not applied:
                 bpy.ops.object.mode_set(mode="EDIT")
@@ -141,19 +130,19 @@ class AETHER_OT_QuickApplyCustomizePlus(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
-    """Create or replace the C+ revert backup armature."""
+# ---------------------------------------------------------------------------
+# Backup & Revert
+# ---------------------------------------------------------------------------
 
+
+class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
     bl_label = "Create Backup Armature"
     bl_idname = "aether.create_backup_armature"
     bl_description = "Create a backup armature for C+ reversion."
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Duplicate the active armature as its C+ backup."""
-        ########
         # Check Armature and Existing Backup
-        ########
         armature = context.active_object
         if armature is None or armature.type != "ARMATURE":
             self.report({"ERROR"}, "Select a valid armature object.")
@@ -173,10 +162,8 @@ class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
             bpy.data.objects.remove(old_backup, do_unlink=True)
             settings.backup_armature = None
 
-        ########
         # Create Backup
-        ########
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
         backup = utils.armature.duplicate(armature)
         backup.name = f"BACKUP_{armature.name}"
         backup.parent = armature
@@ -186,25 +173,20 @@ class AETHER_OT_CreateBackupArmature(bpy.types.Operator):
         collection = utils.collection.get_collection(armature)
         if collection:
             utils.collection.link_to_collection([backup], collection)
-        utils.object.set_visibility(backup, False)
-        utils.object.select_only(armature)
+        utils.object.visibility_set(backup, False)
+        utils.object.select_single(armature)
         self.report({"INFO"}, f"Created backup armature '{backup.name}'.")
         return {"FINISHED"}
 
 
 class AETHER_OT_RevertToBackup(bpy.types.Operator):
-    """Restore the Original bones from the saved backup."""
-
     bl_label = "Revert to Backup"
     bl_idname = "aether.revert_cplus_to_backup"
     bl_description = "Revert the armature to its backup state."
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Restore armature bones and remove the applied C+ shapekey."""
-        ########
         # Check Armature and Backup
-        ########
         armature = context.active_object
         if armature is None or armature.type != "ARMATURE":
             self.report({"ERROR"}, "Select a valid armature object.")
@@ -223,22 +205,18 @@ class AETHER_OT_RevertToBackup(bpy.types.Operator):
         original_bone_names = [bone.name for bone in original_collection.bones]
         backup_bones: dict[str, tuple[Vector, Vector, float]] = {}
 
-        ########
         # Copy Original Bone Positions from Backup
-        ########
-        utils.object.set_visibility(backup, True)
+        utils.object.visibility_set(backup, True)
         try:
-            utils.object.select_only(backup)
+            utils.object.select_single(backup)
             bpy.ops.object.mode_set(mode="EDIT")
             for bone_name in original_bone_names:
                 bone = backup.data.edit_bones.get(bone_name)
                 if bone:
                     backup_bones[bone_name] = (bone.head.copy(), bone.tail.copy(), bone.roll)
 
-            ########
             # Restore Bone Positions on Armature
-            ########
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="EDIT")
             for bone_name, (head, tail, roll) in backup_bones.items():
                 bone = armature.data.edit_bones.get(bone_name)
@@ -247,24 +225,32 @@ class AETHER_OT_RevertToBackup(bpy.types.Operator):
                     bone.tail = tail
                     bone.roll = roll
         finally:
-            utils.object.select_only(armature)
+            utils.object.select_single(armature)
             bpy.ops.object.mode_set(mode="OBJECT")
-            utils.object.set_visibility(backup, False)
+            utils.object.visibility_set(backup, False)
 
-        ########
         # Remove C+ Shapekeys
-        ########
         for mesh in utils.armature.find_meshes(armature):
-            utils.object.remove_shapekey(mesh, "CPlus", True, "ImportedPose")
+            shape_keys = mesh.data.shape_keys
+            imported_pose = shape_keys.key_blocks.get("ImportedPose") if shape_keys else None
+            utils.object.shapekey_remove(
+                mesh,
+                "CPlus",
+                unmute_all=imported_pose is None,
+                unmute_shapekey="ImportedPose" if imported_pose else None,
+            )
 
         settings.applied = False
         self.report({"INFO"}, "Reverted C+ changes to the backup armature state.")
         return {"FINISHED"}
 
 
-class AETHER_OT_ParseFromMCDF(bpy.types.Operator):
-    """Load a Customize+ string from an MCDF file."""
+# ---------------------------------------------------------------------------
+# Import Sources
+# ---------------------------------------------------------------------------
 
+
+class AETHER_OT_ParseFromMCDF(bpy.types.Operator):
     bl_label = "Parse from MCDF file"
     bl_idname = "aether.parse_cplus_from_mcdf"
     bl_description = "Read the C+ string from an MCDF file."
@@ -274,7 +260,6 @@ class AETHER_OT_ParseFromMCDF(bpy.types.Operator):
     filter_glob: StringProperty(default="*.mcdf", options={"HIDDEN"})  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:
-        """Open the file browser for an MCDF file."""
         default_path = get_preferences().default_cplus_import_path
         if default_path:
             self.filepath = default_path
@@ -282,7 +267,6 @@ class AETHER_OT_ParseFromMCDF(bpy.types.Operator):
         return {"RUNNING_MODAL"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Extract C+ data from the selected MCDF file."""
         armature = context.active_object
         settings = getattr(armature, "aether_cplus", None)
         if settings is None:
@@ -311,15 +295,12 @@ class AETHER_OT_ParseFromMCDF(bpy.types.Operator):
 
 
 class AETHER_OT_PasteFromClipboard(bpy.types.Operator):
-    """Paste a Customize+ string from the clipboard."""
-
     bl_label = "Paste from Clipboard"
     bl_idname = "aether.paste_cplus_from_clipboard"
     bl_description = "Paste a C+ string from the clipboard."
     bl_options = {"REGISTER"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Store clipboard contents in the active armature's C+ settings."""
         armature = context.active_object
         settings = getattr(armature, "aether_cplus", None)
         if settings is None:
@@ -336,6 +317,11 @@ class AETHER_OT_PasteFromClipboard(bpy.types.Operator):
         return {"FINISHED"}
 
 
+# ---------------------------------------------------------------------------
+# Register/Unregister
+# ---------------------------------------------------------------------------
+
+
 CLASSES = (
     AETHER_OT_QuickApplyCustomizePlus,
     AETHER_OT_CreateBackupArmature,
@@ -346,12 +332,10 @@ CLASSES = (
 
 
 def register() -> None:
-    """Register this module's operators."""
     for cls in CLASSES:
         bpy.utils.register_class(cls)
 
 
 def unregister() -> None:
-    """Unregister this module's operators."""
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

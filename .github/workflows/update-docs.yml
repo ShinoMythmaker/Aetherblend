@@ -1,6 +1,13 @@
-name: Rebuild docs after release
+name: Deploy docs
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'blender_manifest.toml'
+      - '.github/workflows/update-docs.yml'
+  # Rebuild after a release so the download links point at the new version
   workflow_run:
     workflows: ["Update repo.json on Release"]
     types: [completed]
@@ -10,10 +17,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  rebuild-docs:
+  build:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
@@ -22,26 +35,33 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Install Python
-        uses: actions/setup-python@v5
+      - name: Install Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.13'
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
 
-      - name: Install docs dependencies
-        run: pip install markdown pygments
+      - name: Install dependencies
+        run: npm ci
+        working-directory: docs
 
-      - name: Build docs and sync README
-        run: python docs/build.py
+      - name: Build site
+        run: npm run build
+        working-directory: docs
 
-      - name: Commit and push changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- README.md docs; then
-            echo "No docs changes to commit"
-            exit 0
-          fi
-          git add README.md docs
-          git commit -m "Rebuild docs (${{ github.event_name }})"
-          git pull --rebase origin ${{ github.event.repository.default_branch }}
-          git push origin HEAD:${{ github.event.repository.default_branch }}
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

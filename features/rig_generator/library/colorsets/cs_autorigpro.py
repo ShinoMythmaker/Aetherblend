@@ -1,5 +1,3 @@
-"""Auto-Rig Pro style color set."""
-
 from ...rigify.settings import ColorSet
 
 CS_ARG = {

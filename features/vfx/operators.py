@@ -1,5 +1,3 @@
-"""VFX object creation and specialized glTF export operators."""
-
 import json
 import os
 from collections.abc import Iterable
@@ -11,9 +9,12 @@ from bpy_extras.io_utils import ExportHelper
 
 from ...preferences import get_preferences
 
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
 
 def _rename_gltf_attribute(filepath: str, old_name: str, new_name: str) -> None:
-    """Rename a mesh primitive attribute key in a glTF file."""
     with open(filepath, "r", encoding="utf-8") as file:
         gltf_data = json.load(file)
 
@@ -78,7 +79,6 @@ def _create_uv_offset_duplicates(
 
 
 def _remove_temp_objects(temp_objects: Iterable[bpy.types.Object]) -> None:
-    """Remove temporary export objects and their unused meshes."""
     for obj in temp_objects:
         mesh = obj.data
         bpy.data.objects.remove(obj, do_unlink=True)
@@ -91,7 +91,6 @@ def _spawn_opp_object(
     context: bpy.types.Context,
     object_name: str,
 ) -> set[str]:
-    """Append a named VFX template object from the bundled asset."""
     blend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "assets", "blend", "opp.blend"))
     if not os.path.exists(blend_path):
         operator.report({"ERROR"}, f"Could not find blend file: {blend_path}")
@@ -128,6 +127,11 @@ def _spawn_opp_object(
     return {"FINISHED"}
 
 
+# ---------------------------------------------------------------------------
+# OPP Operators
+# ---------------------------------------------------------------------------
+
+
 class AETHER_OT_VFXSpawnOPPCurve(Operator):
     """Create an OPP curve template."""
 
@@ -135,7 +139,6 @@ class AETHER_OT_VFXSpawnOPPCurve(Operator):
     bl_label = "OPP Curve"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an OPP curve."""
         return _spawn_opp_object(self, context, "OPP Curve")
 
 
@@ -146,7 +149,6 @@ class AETHER_OT_VFXSpawnOPPCircle(Operator):
     bl_label = "OPP Circle"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an OPP circle."""
         return _spawn_opp_object(self, context, "OPP Circle")
 
 
@@ -157,8 +159,12 @@ class AETHER_OT_VFXSpawnOPPPath(Operator):
     bl_label = "OPP Path"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an OPP path."""
         return _spawn_opp_object(self, context, "OPP Path")
+
+
+# ---------------------------------------------------------------------------
+# EmiCloud Operators
+# ---------------------------------------------------------------------------
 
 
 class AETHER_OT_VFXSpawnEmicloudCube(Operator):
@@ -168,7 +174,6 @@ class AETHER_OT_VFXSpawnEmicloudCube(Operator):
     bl_label = "Emicloud Cube"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an EmiCloud cube."""
         return _spawn_opp_object(self, context, "EmiCloud Cube")
 
 
@@ -179,7 +184,6 @@ class AETHER_OT_VFXSpawnEmicloudCylinder(Operator):
     bl_label = "Emicloud Cylinder"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an EmiCloud cylinder."""
         return _spawn_opp_object(self, context, "EmiCloud Cylinder")
 
 
@@ -190,7 +194,6 @@ class AETHER_OT_VFXSpawnEmicloudSphere(Operator):
     bl_label = "Emicloud Sphere"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an EmiCloud sphere."""
         return _spawn_opp_object(self, context, "EmiCloud Sphere")
 
 
@@ -201,7 +204,6 @@ class AETHER_OT_VFXSpawnEmicloudCone(Operator):
     bl_label = "Emicloud Cone"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an EmiCloud cone."""
         return _spawn_opp_object(self, context, "EmiCloud Cone")
 
 
@@ -212,43 +214,36 @@ class AETHER_OT_VFXSpawnEmicloudTorus(Operator):
     bl_label = "Emicloud Torus"
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Append an EmiCloud torus."""
         return _spawn_opp_object(self, context, "EmiCloud Torus")
 
+# ---------------------------------------------------------------------------
+# Menu
+# ---------------------------------------------------------------------------
 
 class AETHER_MT_VFXModel(Menu):
-    """Menu containing the bundled VFX model templates."""
-
     bl_idname = "AETHER_MT_vfx_model"
     bl_label = "VFX Model"
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw the template submenus."""
         self.layout.menu("AETHER_MT_vfx_projection_plane", text="Projection Plane", icon="IMAGE_PLANE")
         self.layout.menu("AETHER_MT_vfx_emicloud", text="Emiclouds", icon="OUTLINER_OB_POINTCLOUD")
 
 
 class AETHER_MT_VFXProjectionPlane(Menu):
-    """Menu of OPP projection plane templates."""
-
     bl_idname = "AETHER_MT_vfx_projection_plane"
     bl_label = "Projection Plane"
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw OPP template operators."""
         self.layout.operator(AETHER_OT_VFXSpawnOPPCurve.bl_idname, text="OPP Curve", icon="CURVE_DATA")
         self.layout.operator(AETHER_OT_VFXSpawnOPPCircle.bl_idname, text="OPP Circle", icon="MESH_CIRCLE")
         self.layout.operator(AETHER_OT_VFXSpawnOPPPath.bl_idname, text="OPP Path", icon="CURVE_PATH")
 
 
 class AETHER_MT_VFXEmiClouds(Menu):
-    """Menu of EmiCloud mesh templates."""
-
     bl_idname = "AETHER_MT_vfx_emicloud"
     bl_label = "Emiclouds"
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw EmiCloud template operators."""
         self.layout.operator(AETHER_OT_VFXSpawnEmicloudCube.bl_idname, text="EmiCloud Cube", icon="MESH_CUBE")
         self.layout.operator(AETHER_OT_VFXSpawnEmicloudCylinder.bl_idname, text="EmiCloud Cylinder", icon="MESH_CYLINDER")
         self.layout.operator(AETHER_OT_VFXSpawnEmicloudSphere.bl_idname, text="EmiCloud Sphere", icon="MESH_UVSPHERE")
@@ -256,9 +251,12 @@ class AETHER_MT_VFXEmiClouds(Menu):
         self.layout.operator(AETHER_OT_VFXSpawnEmicloudTorus.bl_idname, text="EmiCloud Torus", icon="MESH_TORUS")
 
 
-class AETHER_OT_VFXExportModel(Operator, ExportHelper):
-    """Export selected objects as a triangulated VFX GLB model."""
+# ---------------------------------------------------------------------------
+# Export Operators
+# ---------------------------------------------------------------------------
 
+
+class AETHER_OT_VFXExportModel(Operator, ExportHelper):
     bl_idname = "aether.vfx_export_model"
     bl_label = "Export VFX Model (GLB)"
     bl_options = {"REGISTER", "UNDO"}
@@ -272,7 +270,6 @@ class AETHER_OT_VFXExportModel(Operator, ExportHelper):
     uv_offset_v: bpy.props.FloatProperty(name="V Offset", default=0.0)  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:
-        """Initialize the file browser with the user's VFX export path."""
         prefs = get_preferences()
         blend_filename = bpy.path.basename(bpy.data.filepath)
         if blend_filename:
@@ -288,13 +285,11 @@ class AETHER_OT_VFXExportModel(Operator, ExportHelper):
         return super().invoke(context, event)
 
     def draw(self, context: bpy.types.Context) -> None:
-        """Draw UV offset options in the file browser."""
         layout = self.layout
         layout.prop(self, "uv_offset_u")
         layout.prop(self, "uv_offset_v")
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Bake selected geometry, apply UV offsets, and export it."""
         original_selection = list(context.selected_objects)
         if not original_selection:
             self.report({"ERROR"}, "Please select objects to export.")
@@ -350,8 +345,6 @@ class AETHER_OT_VFXExportModel(Operator, ExportHelper):
 
 
 class AETHER_OT_VFXExportEmitter(Operator, ExportHelper):
-    """Export selected objects as a VFX emitter glTF."""
-
     bl_idname = "aether.vfx_export_emitter"
     bl_label = "Export VFX Emitter (GLTF)"
     bl_options = {"REGISTER", "UNDO"}
@@ -362,7 +355,6 @@ class AETHER_OT_VFXExportEmitter(Operator, ExportHelper):
     filter_glob: bpy.props.StringProperty(default="*.gltf", options={"HIDDEN"})  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:
-        """Initialize the file browser with the user's VFX export path."""
         prefs = get_preferences()
         blend_filename = bpy.path.basename(bpy.data.filepath)
         if blend_filename:
@@ -378,7 +370,6 @@ class AETHER_OT_VFXExportEmitter(Operator, ExportHelper):
         return super().invoke(context, event)
 
     def execute(self, context: bpy.types.Context) -> set[str]:
-        """Export selected emitter geometry and rename its normal attribute."""
         if not context.selected_objects:
             self.report({"ERROR"}, "Please select objects to export.")
             return {"CANCELLED"}
@@ -414,9 +405,13 @@ class AETHER_OT_VFXExportEmitter(Operator, ExportHelper):
 
 
 def _menu_draw(self: bpy.types.Menu, context: bpy.types.Context) -> None:
-    """Add VFX model templates to Blender's Add menu."""
     self.layout.menu(AETHER_MT_VFXModel.bl_idname, icon="GEOMETRY_SET")
 
+
+
+# ---------------------------------------------------------------------------
+# Register/Unregister
+# ---------------------------------------------------------------------------
 
 CLASSES = (
     AETHER_OT_VFXSpawnOPPCurve,
@@ -434,16 +429,13 @@ CLASSES = (
     AETHER_OT_VFXExportEmitter,
 )
 
-
 def register() -> None:
-    """Register VFX operators, menus, and Blender's Add menu hook."""
     for cls in CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.VIEW3D_MT_add.append(_menu_draw)
 
 
 def unregister() -> None:
-    """Unregister VFX operators, menus, and Blender's Add menu hook."""
     bpy.types.VIEW3D_MT_add.remove(_menu_draw)
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

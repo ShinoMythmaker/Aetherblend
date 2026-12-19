@@ -1,5 +1,3 @@
-"""Arm module: IK/FK arms with clavicle, elbow and pauldron helpers."""
-
 import bpy
 
 from .... import definitions
@@ -7,8 +5,6 @@ from .... import instructions as abi
 
 
 class Module(definitions.RigModule):
-    """Build arms only when their source chains and helpers are available."""
-
     name = "FFXIV Player Arms"
     _enabled: bool = False
     _source_bones = [
@@ -29,7 +25,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Check the source bones and create both arm chains and helpers."""
         self._enabled = abi.require_bones(rig, self._source_bones, self.name)
         if not self._enabled:
             return
@@ -90,7 +85,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure arm controls, collections, and deform mappings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:
@@ -127,7 +121,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Apply pauldron follow behavior and control settings."""
         if not self._enabled:
             return
         for side in definitions.SIDES:

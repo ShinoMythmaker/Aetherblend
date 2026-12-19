@@ -1,14 +1,11 @@
-"""Shader panels."""
-
 import bpy
 
+from ...preferences import visible_in_current_area
 from ...ui.tabs import get_active_tab
-from ...ui.visibility import visible_in_current_area
 from ...utils import addon_dependencies
 
 
 def shader_panel_poll(context: bpy.types.Context) -> bool:
-    """Return whether the shader panels should be shown."""
     if not visible_in_current_area(context):
         return False
     if get_active_tab(context) != "GENERATE":
@@ -19,7 +16,6 @@ def shader_panel_poll(context: bpy.types.Context) -> bool:
 
 
 def draw_action_row(layout: bpy.types.UILayout, label: str, operator_id: str, *, enabled: bool) -> None:
-    """Draw a labelled operator button row."""
     row = layout.row(align=True)
     # Keep enough width for operator text; very high factors collapse labels to icon-only.
     split = row.split(factor=0.6, align=True)
@@ -98,14 +94,12 @@ class AETHER_PT_shaders_node_trees(bpy.types.Panel):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_PT_shaders_main)
     bpy.utils.register_class(AETHER_PT_shaders_materials)
     bpy.utils.register_class(AETHER_PT_shaders_node_trees)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_PT_shaders_node_trees)
     bpy.utils.unregister_class(AETHER_PT_shaders_materials)
     bpy.utils.unregister_class(AETHER_PT_shaders_main)

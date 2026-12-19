@@ -1,5 +1,3 @@
-"""Rig UI feature: bone collection layers, rig UI links and eyelid editing on a generated rig."""
-
 from . import operators, panels
 
 __all__ = ["operators", "panels"]

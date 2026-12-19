@@ -71,6 +71,11 @@ instance/
 # Sphinx documentation
 docs/_build/
 
+# VitePress documentation
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
 # PyBuilder
 target/
 

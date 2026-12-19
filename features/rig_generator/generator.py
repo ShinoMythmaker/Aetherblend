@@ -1,5 +1,3 @@
-"""The rig generation pipeline: runs rig modules and rigify."""
-
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -67,7 +65,6 @@ class AetherRigGenerator:
         armature: bpy.types.Object,
         cleanup_existing: Callable[[], object] | None = None,
     ) -> RigGenerationState | None:
-        """Build and configure a meta rig for this generator."""
         if not self._prepare_source_armature(armature, cleanup_existing):
             return None
 
@@ -96,7 +93,6 @@ class AetherRigGenerator:
     # Rigify generation pipeline
     # ------------------------------
     def generate_rigify_rig(self, state: RigGenerationState) -> bool:
-        """Run rigify generation and apply post-generation setup."""
         armature = state.armature
         meta_rig = state.meta_rig
 
@@ -106,7 +102,7 @@ class AetherRigGenerator:
         if not self._run_rigify_generation(meta_rig):
             return False
 
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
         self._set_all_collections_visibility(armature, visible=True)
         self._append_widgets(armature)
         self._run_final_steps(armature, state.modules)
@@ -122,14 +118,14 @@ class AetherRigGenerator:
         self._set_meta_rig_visibility(state.meta_rig, visible=True)
         state.armature.hide_set(True)
         state.armature.hide_viewport = True
-        utils.object.select_only(state.meta_rig)
+        utils.object.select_single(state.meta_rig)
         bpy.ops.object.mode_set(mode="POSE")
 
     # ------------------------------
     # Internal helpers
     # ------------------------------
     def _set_meta_rig_visibility(self, meta_rig: bpy.types.Object, visible: bool) -> None:
-        utils.object.set_visibility(meta_rig, visible)
+        utils.object.visibility_set(meta_rig, visible)
 
     def _prepare_source_armature(
         self,
@@ -141,7 +137,7 @@ class AetherRigGenerator:
         utils.armature.reset_transforms(armature)
 
         armature.hide_set(False)
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
 
         # Always start generation from a neutral pose state.
         utils.armature.reset_pose_bones(armature)
@@ -358,7 +354,7 @@ class AetherRigGenerator:
         bpy.ops.object.mode_set(mode="OBJECT")
         meta_rig.parent = armature
         self._set_meta_rig_visibility(meta_rig, visible=False)
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)
 
     def _set_all_collections_visibility(self, armature: bpy.types.Object, visible: bool) -> None:
         for collection in armature.data.collections:
@@ -366,7 +362,7 @@ class AetherRigGenerator:
 
     def _run_rigify_generation(self, meta_rig: bpy.types.Object) -> bool:
         self._set_meta_rig_visibility(meta_rig, visible=True)
-        utils.object.select_only(meta_rig)
+        utils.object.select_single(meta_rig)
 
         if bpy.ops.pose.rigify_generate() == {"FINISHED"}:
             return True
@@ -394,4 +390,4 @@ class AetherRigGenerator:
         bpy.ops.object.mode_set(mode="OBJECT")
         armature.aether_rig.rigified = True
         self._set_meta_rig_visibility(meta_rig, visible=False)
-        utils.object.select_only(armature)
+        utils.object.select_single(armature)

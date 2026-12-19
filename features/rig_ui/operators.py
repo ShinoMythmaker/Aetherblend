@@ -1,5 +1,3 @@
-"""Operators for using a generated rig: layers and eyelid editing."""
-
 import bpy
 
 from ..rig_generator import instructions
@@ -56,9 +54,7 @@ class AETHER_OT_rig_ui_solo_collections(bpy.types.Operator):
         return {"FINISHED"}
 
 
-######
 # UI Links
-######
 
 
 class AETHER_OT_rig_ui_eyelid_edit_start(bpy.types.Operator):
@@ -106,14 +102,12 @@ class AETHER_OT_rig_ui_eyelid_edit_end(bpy.types.Operator):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AETHER_OT_rig_ui_solo_collections)
     bpy.utils.register_class(AETHER_OT_rig_ui_eyelid_edit_start)
     bpy.utils.register_class(AETHER_OT_rig_ui_eyelid_edit_end)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AETHER_OT_rig_ui_eyelid_edit_end)
     bpy.utils.unregister_class(AETHER_OT_rig_ui_eyelid_edit_start)
     bpy.utils.unregister_class(AETHER_OT_rig_ui_solo_collections)

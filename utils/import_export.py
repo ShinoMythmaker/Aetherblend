@@ -1,5 +1,3 @@
-"""Helpers shared by import and export operators."""
-
 import os
 
 import bpy

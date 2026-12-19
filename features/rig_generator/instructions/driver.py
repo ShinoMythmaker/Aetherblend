@@ -1,5 +1,3 @@
-"""Driver instruction: drive a property of a bone with an expression."""
-
 from collections.abc import Mapping
 from typing import NamedTuple
 
@@ -9,7 +7,7 @@ from .... import utils
 
 
 class TransformVariable(NamedTuple):
-    """A driver variable that reads one transform channel of a bone, by default of the rig itself."""
+    """Read a bone transform channel, using the rig by default."""
 
     bone: str
     channel: str  # e.g. "ROT_X", "LOC_Y", "SCALE_Z"
@@ -19,7 +17,7 @@ class TransformVariable(NamedTuple):
 
 
 class PropertyVariable(NamedTuple):
-    """A driver variable that reads a custom property of the armature data (see armature_prop)."""
+    """Read a custom property of the armature data."""
 
     property_name: str
 
@@ -34,9 +32,9 @@ def driver(
     expression: str,
     variables: Mapping[str, TransformVariable | PropertyVariable],
 ) -> None:
-    """Drive a property of a bone (for example "rotation_quaternion" with an index) by a scripted expression.
+    """Drive a bone property with a scripted expression.
 
-    With `constraint`, the property belongs to that constraint of the bone (for example "influence").
+    Use `index` for array properties and `constraint` for constraint properties.
     """
     pose_bone = utils.armature.get_pose_bone(rig, bone)
     if not pose_bone:
@@ -61,7 +59,7 @@ def object_driver(
     expression: str,
     variables: Mapping[str, TransformVariable | PropertyVariable],
 ) -> None:
-    """Drive a property of another object, for example a custom property of a mesh that a shader reads."""
+    """Drive a property of another object with a scripted expression."""
     _apply_driver(rig, target, property_path, index, expression, variables)
 
 

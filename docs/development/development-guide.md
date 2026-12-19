@@ -1,15 +1,12 @@
 ---
 title: Development Guide
-group: Development
-order: 100
-summary: A quick setup guide to help you start contributing.
-aliases: Contributing
 ---
+
 # Development Guide
 
 Use this checklist for a code change. For Doc and site work, see the
-[Documenting Guide](Documenting-Guide); code conventions are in the
-[Style Guide](Style-Guide).
+[Documenting Guide](./documenting-guide); code conventions are in the
+[Style Guide](./style-guide).
 
 ## Set up
 
@@ -54,7 +51,7 @@ terminal - open a new one afterward.
 In that activated terminal:
 
 ```sh
-python -m pip install --upgrade pip ruff tomli-w markdown pygments fake-bpy-module
+python -m pip install --upgrade pip ruff tomli-w fake-bpy-module
 python get_dependencies.py
 ```
 
@@ -65,7 +62,7 @@ and use **Blender: Build and Start** to launch the add-on.
 
 ## Make and validate a change
 
-1. Read the relevant [Style Guide](Style-Guide) rules and make one focused
+1. Read the relevant [Style Guide](./style-guide) rules and make one focused
    change in the owning feature.
 2. Run checks from the repository root in the activated terminal:
 

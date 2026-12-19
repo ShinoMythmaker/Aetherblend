@@ -1,8 +1,5 @@
 ---
 title: Resources
-group: Guides
-order: 10
-summary: Find project repositories and dedicated FFXIV workflow resources.
 ---
 
 # Resources
@@ -12,19 +9,15 @@ Blendwalker for Blender workflows and XIV Modding for FFXIV modding workflows:
 
 <div class="link-cards">
   <a class="link-card" href="https://kajupe.github.io/blendwalker/">
-    <span class="link-card-content">
-      <img class="link-card-wordmark" src="https://kajupe.github.io/blendwalker/assets/branding/header.webp" alt="Blendwalker">
-    </span>
+    <img class="wordmark" src="https://kajupe.github.io/blendwalker/assets/branding/header.webp" alt="Blendwalker">
   </a>
   <a class="link-card" href="https://xivmodding.com/">
-    <span class="link-card-content">
-      <img src="https://xivmodding.com/uploads/images/system/2024-06/wtMuI3pCw09iEmmq-ffxivwiki.png" alt="">
-      <span>XIV Modding</span>
-    </span>
+    <img src="https://xivmodding.com/uploads/images/system/2024-06/wtMuI3pCw09iEmmq-ffxivwiki.png" alt="">
+    <span>XIV Modding</span>
   </a>
 </div>
 
-The [AetherBlend Wiki](AetherBlend-Wiki) will cover the add-on's interface and
+The [AetherBlend Wiki](../wiki/aetherblend-wiki) will cover the add-on's interface and
 features. It is currently a work in progress.
 
 ## GitHub repositories

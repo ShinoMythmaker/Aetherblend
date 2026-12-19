@@ -1,5 +1,3 @@
-"""Pose-mode instructions: bone collections, custom properties and links."""
-
 from collections.abc import Sequence
 
 import bpy

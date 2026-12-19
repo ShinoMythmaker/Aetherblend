@@ -1,5 +1,3 @@
-"""FFXIV player face, including the selected manual or automated mouth."""
-
 import bpy
 
 from ......utils import object as object_utils
@@ -18,7 +16,6 @@ class Module(definitions.RigModule):
         self._mouth: definitions.RigModule | None = None
 
     def meta_edit(self, rig: bpy.types.Object) -> None:
-        """Select the mouth mode and build the face before its mouth chains."""
         if self.toggles is None:
             raise ValueError(f"{self.name} requires template toggles")
         mode = self.toggles.mouth
@@ -30,19 +27,16 @@ class Module(definitions.RigModule):
         self._mouth.meta_edit(rig)
 
     def meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure both face and selected mouth controls."""
         self._face_meta_pose(rig)
         if self._mouth is not None:
             self._mouth.meta_pose(rig)
 
     def final_edit(self, rig: bpy.types.Object) -> None:
-        """Apply generated face and selected mouth hierarchies."""
         self._face_final_edit(rig)
         if self._mouth is not None:
             self._mouth.final_edit(rig)
 
     def final_pose(self, rig: bpy.types.Object) -> None:
-        """Apply face automation and the selected mouth's widgets."""
         self._face_final_pose(rig)
         if self._mouth is not None:
             self._mouth.final_pose(rig)
@@ -50,7 +44,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def _face_meta_edit(self, rig: bpy.types.Object) -> None:
-        """Build the facial chains and optional eye controls."""
         # Brow chains
         for side in definitions.SIDES:
             abi.connect(rig, f"Brow{side.suffix}", f"j_f_mayu_{side.source}", f"j_f_mmayu_{side.source}", parent="Head")
@@ -299,7 +292,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def _face_meta_pose(self, rig: bpy.types.Object) -> None:
-        """Configure facial rig types, collections and source mappings."""
         for side in definitions.SIDES:
             # Brow controls and mappings
             abi.rigify.skin_stretchy_chain(
@@ -506,7 +498,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def _face_final_edit(self, rig: bpy.types.Object) -> None:
-        """Parent the macro controls to the generated head."""
         # Eye control hierarchy
         for control in ("Iris", "Pupil", "Lid"):
             if abi.has_bone(rig, f"{control}.Ctrl.Master"):
@@ -516,7 +507,6 @@ class Module(definitions.RigModule):
     # ------------------------------------------------------------------------
 
     def _face_final_pose(self, rig: bpy.types.Object) -> None:
-        """Configure facial widgets and optional eye automation."""
         # Head follow and face widgets
         abi.prop(rig, "head", "head_follow", 1)
 

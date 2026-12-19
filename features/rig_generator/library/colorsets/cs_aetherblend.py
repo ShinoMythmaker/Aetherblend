@@ -1,5 +1,3 @@
-"""AetherBlend color set."""
-
 from ...rigify.settings import ColorSet
 
 CS_AETHER_BLEND = {

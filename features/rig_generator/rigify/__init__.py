@@ -1,5 +1,3 @@
-"""Rigify settings for generated rigs."""
-
-from .settings import *
+from .settings import BoneCollection, ColorSet
 
 __all__ = ["BoneCollection", "ColorSet"]

@@ -1,5 +1,3 @@
-"""Check the additional Blender add-ons AetherBlend can use."""
-
 from dataclasses import dataclass
 from types import ModuleType
 from typing import Literal

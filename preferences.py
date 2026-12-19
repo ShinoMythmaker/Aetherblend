@@ -1,5 +1,3 @@
-"""Add-on preferences and additional plugin status."""
-
 import bpy
 from bpy.props import EnumProperty, StringProperty
 
@@ -12,13 +10,16 @@ PATREON_URL = "https://www.patreon.com/ShinoMythmaker"
 
 
 def get_preferences() -> bpy.types.AddonPreferences:
-    """Retrieve addon preferences."""
     return bpy.context.preferences.addons[__package__].preferences
 
 
-class AetherBlendPreferences(bpy.types.AddonPreferences):
-    """Addon preferences for AetherBlend."""
+def visible_in_current_area(context: bpy.types.Context) -> bool:
+    """Apply the sidebar visibility preference in the 3D View."""
+    prefs = get_preferences()
+    return context.area is None or context.area.type != "VIEW_3D" or prefs.show_n_panel == "ON"
 
+
+class AetherBlendPreferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     tabs: EnumProperty(
@@ -43,13 +44,6 @@ class AetherBlendPreferences(bpy.types.AddonPreferences):
     show_n_panel: EnumProperty(
         name="Show N-Panel UI",
         description="Show AetherBlend panels in the 3D View sidebar",
-        items=TOGGLE_ITEMS,
-        default="ON",
-    )  # type: ignore
-
-    show_properties_tool_tab: EnumProperty(
-        name="Show Properties Tool UI",
-        description="Show AetherBlend panels in the Properties editor Tool context",
         items=TOGGLE_ITEMS,
         default="ON",
     )  # type: ignore
@@ -133,7 +127,6 @@ class AetherBlendPreferences(bpy.types.AddonPreferences):
             draw_switch(box, "auto_navigate_tabs", "Auto Navigate Tabs")
             box.separator()
             draw_switch(box, "show_n_panel", "Show N-Panel UI")
-            draw_switch(box, "show_properties_tool_tab", "Show Properties Tool UI")
 
         elif self.tabs == "PATHS":
             box = layout.box()
@@ -168,10 +161,8 @@ class AetherBlendPreferences(bpy.types.AddonPreferences):
 
 
 def register() -> None:
-    """Register this module's classes."""
     bpy.utils.register_class(AetherBlendPreferences)
 
 
 def unregister() -> None:
-    """Unregister this module's classes."""
     bpy.utils.unregister_class(AetherBlendPreferences)
