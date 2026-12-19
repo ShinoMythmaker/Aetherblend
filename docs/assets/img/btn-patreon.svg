@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Join on Patreon">
-  <rect x="0.5" y="0.5" width="299" height="63" rx="3" fill="#161d29" stroke="#243044"/>
-  <g transform="translate(78 20)" fill="none" stroke="#5bc0de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z"/>
-  </g>
-  <text x="112" y="38" fill="#f2f5fa" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Join on Patreon</text>
-</svg>
