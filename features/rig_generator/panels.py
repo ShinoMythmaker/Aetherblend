@@ -56,10 +56,6 @@ class AETHER_PT_rig_generator_creation(bpy.types.Panel):
         unlink.scale_x = 1.3
         unlink.operator("aether.rig_generator_clean_up", text="", icon="UNLINKED")
 
-        reset = full_rig_button.column(align=False)
-        reset.scale_x = 1.3
-        reset.operator("aether.rig_generator_reset", text="", icon="RESTRICT_INSTANCED_ON")
-
         meta_rig_button = col.row(align=True)
         meta_rig_button.scale_y = 0.95
         meta_rig_button.operator("aether.rig_generator_generate_meta", text="Generate Meta Rig", icon="ARMATURE_DATA")

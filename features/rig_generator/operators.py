@@ -59,10 +59,18 @@ class AETHER_OT_rig_generator_generate_full(_ArmatureSelectionHelpers, bpy.types
         time_start = time.time()
         bpy.context.window.cursor_set("WAIT")
 
+        linked_anim_data = None
+
         try:
             armature = self._get_active_armature(context)
             if not armature:
                 return {"CANCELLED"}
+
+            # store anim data
+            if armature.animation_data:
+                linked_anim_data = armature.animation_data.action
+            # clear anim data     
+            armature.animation_data_clear()
 
             rig_generator = template_manager.get_rig_generator(armature.aether_rig)
             if not rig_generator:
@@ -72,7 +80,7 @@ class AETHER_OT_rig_generator_generate_full(_ArmatureSelectionHelpers, bpy.types
             print(f"[AetherBlend] Starting full rig generation for '{armature.name}'.")
             state = rig_generator.generate_meta_rig(
                 armature,
-                cleanup_existing=lambda: bpy.ops.aether.rig_generator_reset(),
+                cleanup_existing=lambda: bpy.ops.aether.rig_generator_clean_up(),
             )
             if not state:
                 self.report({"ERROR"}, "Meta rig generation failed")
@@ -91,6 +99,13 @@ class AETHER_OT_rig_generator_generate_full(_ArmatureSelectionHelpers, bpy.types
             print(f"[AetherBlend] Full rig generation: {time.time() - time_start:.3f}s")
             return {"FINISHED"}
         finally:
+            # resture linked anim data 
+            if linked_anim_data:
+                armature.animation_data_clear()
+                armature.animation_data_create()
+                armature.animation_data.action = linked_anim_data
+           
+
             bpy.context.window.cursor_set("DEFAULT")
 
 
@@ -213,33 +228,9 @@ class AETHER_OT_rig_generator_clean_up(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class AETHER_OT_rig_generator_reset(bpy.types.Operator):
-    bl_idname = "aether.rig_generator_reset"
-    bl_label = "Reset Original Rig"
-    bl_description = "Resets the armature to its original state (removes animation data)"
-    bl_options = {"REGISTER", "UNDO"}
-
-    def execute(self, context: bpy.types.Context) -> set[str]:
-        armature = context.active_object
-        if not armature or armature.type != "ARMATURE":
-            return {"CANCELLED"}
-
-        result = bpy.ops.aether.rig_generator_clean_up()
-        if result != {"FINISHED"}:
-            self.report({"ERROR"}, "Clean Up process Failed")
-            return {"CANCELLED"}
-
-        # Remove all animation data
-        if armature.animation_data:
-            armature.animation_data_clear()
-
-        bpy.ops.object.mode_set(mode="OBJECT")
-        return {"FINISHED"}
-
 
 def register() -> None:
     bpy.utils.register_class(AETHER_OT_rig_generator_clean_up)
-    bpy.utils.register_class(AETHER_OT_rig_generator_reset)
     bpy.utils.register_class(AETHER_OT_rig_generator_generate_full)
     bpy.utils.register_class(AETHER_OT_rig_generator_generate_meta)
 
@@ -247,5 +238,4 @@ def register() -> None:
 def unregister() -> None:
     bpy.utils.unregister_class(AETHER_OT_rig_generator_generate_meta)
     bpy.utils.unregister_class(AETHER_OT_rig_generator_clean_up)
-    bpy.utils.unregister_class(AETHER_OT_rig_generator_reset)
     bpy.utils.unregister_class(AETHER_OT_rig_generator_generate_full)
