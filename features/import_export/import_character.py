@@ -236,16 +236,16 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
             return {"CANCELLED"}
 
         # Check if the file is a zip or meddle archive
-        is_zip = self.filepath.lower().endswith(".zip") or self.filepath.lower().endswith(".meddle")
+        is_zip = self.filepath.endswith(".zip") or self.filepath.endswith(".meddle")
         temp_dir = None
 
         if is_zip:
             try:
-                extracted_files, temp_dir = utils.import_export.extract_archive(self.filepath)
-                if not extracted_files:
-                    self.report({"ERROR"}, "[AetherBlend] No model files found in the archive.")
+                archive, temp_dir = utils.import_export.extract_archive(self.filepath)
+                if not archive:
+                    self.report({"ERROR"}, "[AetherBlend] Failed to extract archive.")
                     return {"CANCELLED"}
-                model_paths = utils.import_export.search_for_model_files(extracted_files[0])
+                model_paths = utils.import_export.search_for_files(archive, (".gltf", ".glb", ".fbx"))
                 if not model_paths:
                     self.report({"ERROR"}, "[AetherBlend] No model files found in the archive.")
                     return {"CANCELLED"}
@@ -354,10 +354,8 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
 
         if self.s_post_op_search_cplus and not armature.aether_cplus.code:
             mcdf_path = None
-            for file in os.listdir(head):
-                if file.endswith(".mcdf"):
-                    mcdf_path = os.path.join(head, file)
-                    break
+            mcdf_files = utils.import_export.search_for_files(head, (".mcdf",))
+            mcdf_path = mcdf_files[0] if mcdf_files else None
 
             if mcdf_path and os.path.isfile(mcdf_path):
                 try:
@@ -384,7 +382,7 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
 
         if temp_dir:
             utils.import_export.pack_from_directory(temp_dir)
-            utils.import_export.delete_temp_dir(temp_dir)
+            utils.import_export.delete_folder(temp_dir)
 
         if get_preferences().auto_navigate_tabs == "ON":
             set_active_tab(context, "GENERATE")
