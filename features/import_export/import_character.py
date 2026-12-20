@@ -1,3 +1,6 @@
+import os
+from shlex import split
+
 import bpy
 from bpy.props import BoolProperty, StringProperty
 
@@ -64,6 +67,24 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         name="Disable Axis Conversion",
         description="Disables the automatic axis conversion on import",
         default=False,
+    )  # type: ignore
+
+    s_post_op_search_cplus: BoolProperty(
+        name="Search C-Plus",
+        description="Search and populate C+ if found",
+        default=True,
+    )  # type: ignore
+    
+    s_post_op_cplus: BoolProperty(
+        name="C-Plus",
+        description="Apply C+ automaticly (Requires \"Search C-Plus\" to be enabled)",
+        default=False,
+    )  # type: ignore
+
+    s_post_op_generate_rig: BoolProperty(
+        name="Generate Rig",
+        description="Automatically generate a rig for the imported character, this will use default settings.",
+        default=True,
     )  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:
@@ -184,6 +205,27 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
         split.label(text=" ")
         split.prop(self, "s_disable_axis_conversion")
 
+        # Armature Section
+        box = layout.box()
+        row = box.row()
+        row.label(text="Post Import", icon="IMPORT")
+        
+        col = box.column(align=True)
+        split = col.split(factor=indent)
+        split.label(text=" ")
+        split.prop(self, "s_post_op_search_cplus")
+
+        split = col.split(factor=indent)
+        split.label(text=" ")
+        cplus_chckbx = split.row(align=True)
+        cplus_chckbx.enabled = self.s_post_op_search_cplus
+        cplus_chckbx.prop(self, "s_post_op_cplus")
+
+        split = col.split(factor=indent)
+        split.label(text=" ")
+        split.prop(self, "s_post_op_generate_rig")
+        
+
     def execute(self, context: bpy.types.Context) -> set[str]:
         bpy.context.window.cursor_set("WAIT")
 
@@ -299,6 +341,46 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
                     self.report({"WARNING"}, f"[AetherBlend] AB Limbal shader setup failed: {e}")
 
         self.report({"INFO"}, "[AetherBlend] Model imported and processed successfully.")
+
+        ## Post Import Operations 
+        head, tail = os.path.split(self.filepath)
+
+        if self.s_post_op_search_cplus:
+            c_plus_path = os.path.join(head, "c_plus.txt")
+            if os.path.isfile(c_plus_path):
+                cplus_content = utils.import_export.read_txt(c_plus_path)
+                if cplus_content:
+                    armature.aether_cplus.code = cplus_content
+
+        if self.s_post_op_search_cplus and not armature.aether_cplus.code:
+            mcdf_path = None
+            for file in os.listdir(head):
+                if file.endswith(".mcdf"):
+                    mcdf_path = os.path.join(head, file)
+                    break
+
+            if mcdf_path and os.path.isfile(mcdf_path):
+                try:
+                    bpy.ops.aether.parse_cplus_from_mcdf(filepath=mcdf_path)
+                except Exception as e:
+                    self.report({"WARNING"}, f"[AetherBlend] Parsing C+ from MCDF failed: {e}")
+
+        ## Apply C+ code to armature if available
+        if self.s_post_op_cplus and armature.aether_cplus.code:
+            try:
+                bpy.ops.aether.q_apply_cplus_string("EXEC_DEFAULT")
+            except Exception as e:
+                self.report({"WARNING"}, f"[AetherBlend] Applying C+ code failed: {e}")
+
+
+        ## Generate rig if enabled 
+        if self.s_post_op_generate_rig:
+            try:
+                bpy.ops.aether.rig_generator_generate_full("EXEC_DEFAULT")
+            except Exception as e:
+                self.report({"WARNING"}, f"[AetherBlend] Rig generation failed: {e}")
+
+
 
         if temp_dir:
             utils.import_export.pack_from_directory(temp_dir)

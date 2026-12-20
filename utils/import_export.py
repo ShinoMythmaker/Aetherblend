@@ -61,6 +61,13 @@ def pack_from_directory(target_dir):
       if item.packed_file is None and is_in_temp(item.filepath):
         if os.path.exists(bpy.path.abspath(item.filepath)):
           item.pack()
+
+def read_txt(filepath: str) -> str:
+    """Read the contents of a text file and return it as a string."""
+    if not os.path.isfile(filepath):
+        raise FileNotFoundError(f"[AetherBlend] File not found: {filepath}")
+    with open(filepath, "r", encoding="utf-8") as f:
+        return f.read()
     
 def import_model(
     filepath: str, pack_images: bool = True, disable_bone_shape: bool = False, merge_vertices: bool = False
