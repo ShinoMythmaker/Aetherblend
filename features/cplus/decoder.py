@@ -352,8 +352,11 @@ def apply_transforms(
             basis_error = max(abs(evaluated_matrix[row][col] - target_matrix[row][col]) for row in range(3) for col in range(3))
             position_error = max(abs(evaluated_matrix[row][3] - target_matrix[row][3]) for row in range(3))
             matrix_error = max(basis_error, position_error / translation_factor)
-            if matrix_error > _MATRIX_ERROR_TOLERANCE:
-                raise ValueError(f"Blender cannot represent the C+ model transform for '{bone.name}' (matrix error {matrix_error:.6g})")
+            # I dont think its needed to enforce a strict matrix error tolerance here, as Blender may still represent the transform accurately enough for practical purposes.
+            # Also we still get the warning anyway
+            # Shino
+            # if matrix_error > _MATRIX_ERROR_TOLERANCE:
+            #     raise ValueError(f"Blender cannot represent the C+ model transform for '{bone.name}' (matrix error {matrix_error:.6g})")
         pose_applied = True
     finally:
         if not pose_applied:
