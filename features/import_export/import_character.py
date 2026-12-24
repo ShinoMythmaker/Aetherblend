@@ -84,7 +84,7 @@ class AETHER_OT_import_export_import_character(bpy.types.Operator):
     s_post_op_generate_rig: BoolProperty(
         name="Generate Rig",
         description="Automatically generate a rig for the imported character, this will use default settings.",
-        default=True,
+        default=False,
     )  # type: ignore
 
     def invoke(self, context: bpy.types.Context, event: bpy.types.Event) -> set[str]:

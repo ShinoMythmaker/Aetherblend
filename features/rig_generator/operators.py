@@ -135,7 +135,7 @@ class AETHER_OT_rig_generator_generate_meta(_ArmatureSelectionHelpers, bpy.types
             print(f"[AetherBlend] Starting meta rig generation for '{armature.name}'.")
             state = rig_generator.generate_meta_rig(
                 armature,
-                cleanup_existing=lambda: bpy.ops.aether.rig_generator_reset(),
+                cleanup_existing=lambda: bpy.ops.aether.rig_generator_clean_up(),
             )
             if not state:
                 self.report({"ERROR"}, "Meta rig generation failed")
@@ -173,11 +173,16 @@ class AETHER_OT_rig_generator_clean_up(bpy.types.Operator):
         existing_meta_rig = armature.aether_rig.meta_rig
 
         if existing_meta_rig:
-            if hasattr(existing_meta_rig.data, "rigify_rig_ui") and existing_meta_rig.data.rigify_rig_ui:
-                script = existing_meta_rig.data.rigify_rig_ui
+            existing_meta_rig_data = existing_meta_rig.data
+            if hasattr(existing_meta_rig_data, "rigify_rig_ui") and existing_meta_rig_data.rigify_rig_ui:
+                script = existing_meta_rig_data.rigify_rig_ui
                 if script and script.name in bpy.data.texts:
                     bpy.data.texts.remove(script)
+            # Yeet the object
             bpy.data.objects.remove(existing_meta_rig, do_unlink=True)
+            # Yeet the armature data 
+            if existing_meta_rig_data and existing_meta_rig_data.users == 0:
+                bpy.data.armatures.remove(existing_meta_rig_data)
 
         ## Cleanup Rigify ID
         if "rig_id" in armature.data:
