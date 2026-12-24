@@ -421,6 +421,9 @@ def clear_animation_data(armature: bpy.types.Object) -> None:
         return
 
     try:
+        action = anim_data.action
+        if action:
+            bpy.data.actions.remove(action)
         armature.animation_data_clear()
     except Exception as e:
         print(f"[AetherBlend] Warning: Could not clear '{armature.name}''s animation_data: {e}")
