@@ -99,7 +99,7 @@ class AETHER_OT_rig_generator_generate_full(_ArmatureSelectionHelpers, bpy.types
             print(f"[AetherBlend] Full rig generation: {time.time() - time_start:.3f}s")
             return {"FINISHED"}
         finally:
-            # resture linked anim data 
+            # restore linked anim data 
             if linked_anim_data:
                 armature.animation_data_clear()
                 armature.animation_data_create()

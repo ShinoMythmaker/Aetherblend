@@ -256,7 +256,11 @@ class AetherRigGenerator:
             link_rig.data.collections.remove(link_rig.data.collections["Original"])
 
         utils.armature.b_collection.assign_bones(link_rig, list(link_rig.data.bones.keys()), "LINK", clear=True)
+        link_rig_data = link_rig.data
         utils.armature.join(src=link_rig, target=meta_rig)
+        # Yeet datablock if no users remain
+        if link_rig_data and link_rig_data.users == 0:
+            bpy.data.armatures.remove(link_rig_data)
 
     def _configure_meta_rig(self, armature: bpy.types.Object, meta_rig: bpy.types.Object) -> None:
         bpy.context.view_layer.objects.active = meta_rig
