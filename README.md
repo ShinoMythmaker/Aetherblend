@@ -46,7 +46,7 @@ The original game bones are linked to the control rig rather than replaced, pres
   <tr>
     <th align="center">IK controls</th>
     <th align="center">Heel controls</th>
-    <th align="center">Spline controls</th>
+    <th align="center">Spine controls</th>
   </tr>
   <tr>
     <td width="33%" align="center"><img src="docs/public/img/ik_demo.gif" width="100%" alt="IK controls demonstration" /></td>
